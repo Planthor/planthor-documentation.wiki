@@ -1,3 +1,5 @@
+# Diagram
+
 ```mermaid
 erDiagram
   TRIBE ||--|{ TRIBEMEMBER : contains
