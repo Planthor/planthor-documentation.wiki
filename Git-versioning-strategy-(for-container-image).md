@@ -1,3 +1,5 @@
+# Diagram
+
 ```mermaid
 gitGraph
     commit
@@ -22,10 +24,14 @@ gitGraph
     commit id: "HEAD" tag: "latest" type: HIGHLIGHT
 ```
 
+# Tentative release plan
+
 Ideally:
 - `major` = yearly
 - `minor` = quarterly
 - `patch` = monthly/critical
 - `main` = latest
+
+# Disclaimer
 
 We will not maintain the older versions of "major", "minor".
