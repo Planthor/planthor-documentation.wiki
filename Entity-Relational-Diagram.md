@@ -20,7 +20,7 @@ erDiagram
     string slogan
     string description
     string pathAvatar
-    string nationality "help define timezone for tribe goals"
+    string nationality "help define timezone for tribe goals, ISO 3166 alpha 2, ex: VN"
     complex audit
   }
   TRIBEMEMBER {
