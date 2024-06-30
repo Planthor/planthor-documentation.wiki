@@ -1,1 +1,1 @@
-This is a Planthor sidebar!
+# This is a Planthor sidebar

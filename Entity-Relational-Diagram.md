@@ -12,7 +12,7 @@ erDiagram
   TRIBEGOAL ||--|| GOAL : "is a"
   PERSONALGOAL ||--|| GOAL : "is a"
   GOAL ||--o{ MILESTONE : "has multiple"
-  MILESTONE }|--o{ TASK : "has multiple"
+  MILESTONE }|--o{ ACTIONLOG : "has multiple"
   MILESTONE }o--|| PERIOD : has
   GOAL }o--|| PERIOD : has
   TRIBE {
@@ -44,6 +44,7 @@ erDiagram
   PERSONALGOAL {
     id memberId
     boolean displayOnProfile
+    boolean enableActionLog "default False"
     int prioritize "0 is the highest priority"
   }
   LIKE {
@@ -68,9 +69,8 @@ erDiagram
   }
   MILESTONE {
     boolean displayOnGoal "default false, true for advanced management"
-    int target "sum of all milestones targets should at least equal to target of Goal"
-    int current
-    int target
+    int target "sum of all milestones targets should equal to target of Goal in business"
+    int current "sum of all milestones current should equal to current of Goal in business"
     id periodId
     id goalId
     array[id] taskIds "array of tasks Id that contribute to the overall target of milestones"
@@ -78,7 +78,7 @@ erDiagram
     string status "An identify string for i18n, storing status of a tribe goal (ex: Planned - not start yet, Active - within start, Exceed - reached deadline but still active, Closed - no longer Active)"
     complex audit
   }
-  TASK {
+  ACTIONLOG {
     int target
     id milestoneId
     datetime completedDate "in UTC, default is Created Date"
