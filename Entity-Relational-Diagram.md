@@ -31,7 +31,7 @@ erDiagram
     complex audit
   }
   MEMBER {
-    string displayName
+    string identifyName
     string firstName
     string middleName
     string lastName
