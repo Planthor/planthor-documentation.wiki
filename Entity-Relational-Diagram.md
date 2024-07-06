@@ -74,7 +74,7 @@ erDiagram
     int current "sum of all milestones current should equal to current of Goal in business"
     id periodId
     id goalId
-    array[id] taskIds "array of tasks Id that contribute to the overall target of milestones"
+    array[id] actionLogIds "array of Action Log Ids that contribute to the overall target of milestones"
     boolean completed "completed when current equal or larger than target"
     string status "An identify string for i18n, storing status of a tribe goal (ex: Planned - not start yet, Active - within start, Exceed - reached deadline but still active, Closed - no longer Active)"
     complex audit
