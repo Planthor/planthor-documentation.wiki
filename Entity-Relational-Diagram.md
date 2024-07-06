@@ -38,6 +38,7 @@ erDiagram
     string phoneNumber
     string description
     string pathAvatar
+    id userId
     boolean showingPhoneNumber "An boolean to hide/show phone number of the member"
     complex audit
   }
