@@ -64,6 +64,7 @@ erDiagram
     string unit
     id periodId
     boolean completed "Goal should automatically completed when all milestones completed"
+    boolean enableActionLog
     string status "An identify string for i18n, storing status of a goal (ex: Planned - not start yet, Active - within start, Exceed - reached deadline but still active, Closed - no longer Active)"
     complex audit
   }
