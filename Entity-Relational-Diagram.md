@@ -8,7 +8,7 @@ erDiagram
   MEMBER ||--o{ LIKE : "can like goals"
   LIKE }o--|| PERSONALGOAL : "can be liked by members"
   TRIBE ||--o{ TRIBEGOAL : has
-  MEMBER }o--o{ PERSONALGOAL : has
+  MEMBER ||--o{ PERSONALGOAL : has
   TRIBEGOAL ||--|| GOAL : "is a"
   PERSONALGOAL ||--|| GOAL : "is a"
   GOAL ||--o{ MILESTONE : "has multiple"
