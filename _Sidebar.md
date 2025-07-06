@@ -1,1 +1,1 @@
-# This is a Planthor sidebar
+# page of content
