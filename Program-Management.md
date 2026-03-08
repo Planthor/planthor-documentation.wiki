@@ -9,5 +9,5 @@ The triangle represents the balance between three primary forces. The "Quality" 
 
 _The Golden Rule_: You cannot change one corner without affecting the others. If you want more features (Scope), you either need more time (Time) or more people/effort (Cost). If you don't adjust those, your Quality will inevitably drop.
 
-For Planthor Program first Renovation Initiative, we focus on Scope.
+For Planthor Program first Renovation Initiative, we focus on _**Scope**_.
 Time and Cost are not entitled, but we are using as much open-source as possible.
