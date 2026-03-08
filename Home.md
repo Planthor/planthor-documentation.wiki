@@ -13,6 +13,7 @@ mindmap
       Efficient tech-stacks for solutions.
       Open-source framework.
       Encourage contributions.
+      Industrial best-practices.
     Application Nature
       "Keep moving forward" motto.
       Goal/Objectives tracking application.
