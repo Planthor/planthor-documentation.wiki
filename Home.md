@@ -18,3 +18,7 @@ mindmap
       Goal/Objectives tracking application.
       Sharing to connect.
 ```
+
+# Program Guidance 2026
+We are no longer a program to study, we strike for efficiency and provide practical solution.
+
