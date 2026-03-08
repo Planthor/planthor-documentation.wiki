@@ -21,4 +21,5 @@ mindmap
 
 # Program Guidance 2026
 We are no longer a program to study, we strike for efficiency and provide practical solution.
+We will try to enforce industrial-standard best practices to our project.
 
