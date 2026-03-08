@@ -11,3 +11,11 @@ _The Golden Rule_: You cannot change one corner without affecting the others. If
 
 For Planthor Program first Renovation Initiative, we focus on _**Scope**_.
 Time and Cost are not entitled, but we are using as much open-source as possible.
+
+# Organization Structure
+
+- Technical
+--- Application enabler (code, infrastructure, deployment)
+- Business
+--- Business process flow, Use Case, User Stories
+
