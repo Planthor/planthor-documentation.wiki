@@ -10,7 +10,7 @@ Planthor is an open-source goal/objectives tracking application designed to supp
 mindmap
   root((Planthor))
     Project Intensions
-      D2D learns tech-stacks.
+      Efficient tech-stacks for solutions.
       Open-source framework.
       Encourage contributions.
     Application Nature
