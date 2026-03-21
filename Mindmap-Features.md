@@ -3,7 +3,6 @@ mindmap
 ((Planthor))
   EP01-Authentication
     Log-in by Facebook 
-    Connect to Strava
     Logout
 
   EP02 - User's Dashboard
