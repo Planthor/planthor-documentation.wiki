@@ -1,4 +1,3 @@
-# Feature mindmap
 ```mermaid
 mindmap
 ((Planthor))
@@ -36,7 +35,7 @@ mindmap
       Public
       Private
 ```
-## Roadmap
+# Roadmap
  Product Roadmap: Planthor
 
 **Prepared by:** Product Owner (using PM Frameworks)
@@ -55,7 +54,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
  2. Phased Execution Roadmap
 
-### Phase 1: MVP - Core Utility
+ Phase 1: MVP - Core Utility
 **Objective:** Deliver the core utility. A user must be able to log in securely, connect their Strava, and view their personalized running track & plan progress.
 
 **Key Features:**
