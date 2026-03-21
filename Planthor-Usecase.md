@@ -4,15 +4,16 @@ Planthor Usecase
 
 
  1. Overview
-**Epic:** Authentication
-**Feature:** Single Sign-On (SSO) via Facebook and Google
-**Primary Actor:** End User (Athlete)
-**Secondary Actor:** Planthor System
-**Tertiary Actor:** Third-Party OAuth Providers (Facebook, Google)
+* **Epic:** Authentication
+* **Feature:** Single Sign-On (SSO) via Facebook and Google
+* **Primary Actor:** End User (Athlete)
+* **Secondary Actor:** Planthor System
+* **Tertiary Actor:** Third-Party OAuth Providers (Facebook, Google)
 
 
  2. Business Perspective (Business Analyst Lens)
- 2.1 Business Objectives
+
+* *  2.1 Business Objectives
 - **Frictionless Onboarding:** Maximize user acquisition by minimizing the time and effort required to create an account. Eliminating the need to create, remember, and verify a new password significantly reduces drop-off rates.
 - **Trust & Security:** Rely on trusted tech giants for secure authentication protocols, reducing our internal security overhead for password storage and brute-force mitigation.
 - *Note:* We intentionally do NOT pull the user's name or avatar from these social accounts, deferring identity and profile generation to the subsequent "Connect to Strava" step to ensure our app's ecosystem feels athletic-first rather than generic-social.
@@ -36,15 +37,15 @@ Planthor Usecase
 
 
  5. Main Success Scenario (Happy Path)
-1. **Trigger:** The user navigates to the Planthor Login/Sign-Up screen.
-2. **System Response:** The system displays the social login buttons: "Continue with Google" and "Continue with Facebook".
-3. **User Action:** The user taps "Continue with Google" (for example).
-4. **System Response:** The application redirects the user to the Google OAuth consent screen.
-5. **User Action:** The user selects their Google account and authorizes Planthor to authenticate them (sharing only their Email Address and fundamental Account ID).
-6. **System Response (Google):** Google authenticates the user and returns an authorization token/code to the Planthor backend.
-7. **System Response (Planthor):** The backend validates the token and checks if the email address is already registered in the Planthor database.
-8. **System Response:** Seeing it's a new email, the backend provisions a bare-bones new User Profile (Email & Auth Provider ID), issues a JWT for the local session, and seamlessly logs the user in.
-9. **System Response:** The app redirects the user to the mandatory "Connect to Strava" onboarding screen.
+* 1. **Trigger:** The user navigates to the Planthor Login/Sign-Up screen.
+* 2. **System Response:** The system displays the social login buttons: "Continue with Google" and "Continue with Facebook".
+* 3. **User Action:** The user taps "Continue with Google" (for example).
+* 4. **System Response:** The application redirects the user to the Google OAuth consent screen.
+* 5. **User Action:** The user selects their Google account and authorizes Planthor to authenticate them (sharing only their Email Address and fundamental Account ID).
+* 6. **System Response (Google):** Google authenticates the user and returns an authorization token/code to the Planthor backend.
+* 7. **System Response (Planthor):** The backend validates the token and checks if the email address is already registered in the Planthor database.
+* 8. **System Response:** Seeing it's a new email, the backend provisions a bare-bones new User Profile (Email & Auth Provider ID), issues a JWT for the local session, and seamlessly logs the user in.
+* 9. **System Response:** The app redirects the user to the mandatory "Connect to Strava" onboarding screen.
 
 
  6. Alternate Flows
