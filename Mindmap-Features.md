@@ -25,7 +25,7 @@ mindmap
     (Like - Kudos)
     Auto Share plan progress to feed when sport session complete
   Authentication
-    Log-in by Facebook / Google Authentication
+    Log-in by Facebook 
     Connect to Strava
     Logout
   Profile
