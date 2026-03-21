@@ -35,7 +35,7 @@ mindmap
 
 ---
 
- 1. Prioritization Framework (MoSCoW)
+**1. Prioritization Framework (MoSCoW)**
 To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW framework. Our primary goal is to validate the core user value (personal training utility) before investing in network effects (social features).
 
 - **Must-Have (MVP):** EP01-Authentication, EP04-Setting (Strava Link), and EP02-Dashboard (Core Plan CRUD and Manual Sync).
@@ -44,9 +44,10 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
 
 ---
 
- 2. Phased Execution Roadmap
+**2. Phased Execution Roadmap**
 
- Phase 1: MVP - Core Utility & Retention Engine
+ **Phase 1: MVP - Core Utility & Retention Engine**
+
 **Objective:** Deliver the foundational single-player experience. Users must be able to securely authenticate, connect their tracking source (Strava), and visually manage their running plans.
 
 **Key Features:**
@@ -60,13 +61,9 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
   - View complete a Sport activity.
   - Manual sync Sport activity (Lean initial approach to data ingestion).
 
-**Resource Allocation:**
-- **DevOps:** CI/CD pipeline setup, DB provisioning, secure credential management (OAuth).
-- **Backend:** Facebook Auth integration, Strava API manual sync endpoints, Plan CRUD logic, User data schema.
-- **Frontend:** Onboarding flows, Settings configuration, Dashboard plan tracker UI.
 
+ **Phase 2: Social Discovery & Networking Foundations**
 
- Phase 2: Social Discovery & Networking Foundations
 **Objective:** Transition from a single-player utility to a multiplayer community. Users can connect with others and view individual activity by directly visiting a friend's personal wall.
 
 **Key Features:**
@@ -75,13 +72,9 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
   - Follow friends.
   - View friends wall.
 
-**Resource Allocation:**
-- **DevOps:** Database query optimization for profile lookups and follow/unfollow graphs.
-- **Backend:** Follow/Unfollow graph logic, individual user activity retrieval.
-- **Frontend:** Search/Discovery interface, User Profile walls (individual activity view).
 
+ **Phase 3: The Social Feed, Deep Engagement & Viral Loops**
 
- Phase 3: The Social Feed, Deep Engagement & Viral Loops
 **Objective:** Stimulate DAU through an aggregated Social Feed, frictionless social validation (Kudos), and automated sharing mechanics.
 
 **Key Features:**
@@ -90,9 +83,5 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
   - Like - Kudos.
   - Auto Share plan progress to feed when sport session complete.
 
-**Resource Allocation:**
-- **DevOps:** Scale infrastructure for relational feed queries, Redis caching, robust background queues.
-- **Backend:** Feed aggregation algorithms with pagination, Workers for Auto-Share logic, Kudos transactional updates.
-- **Frontend:** Aggregated Feed UI scrolling, Optimistic UI for Kudos, Activity cards, micro-animations.
 
 
