@@ -1,6 +1,7 @@
 ```mermaid
 mindmap
 ((Planthor))
+
   EP01-Authentication
     Log-in by Facebook 
     Logout
