@@ -65,7 +65,6 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
 - **Backend:** Facebook Auth integration, Strava API manual sync endpoints, Plan CRUD logic, User data schema.
 - **Frontend:** Onboarding flows, Settings configuration, Dashboard plan tracker UI.
 
----
 
  Phase 2: Social Discovery & Networking Foundations
 **Objective:** Transition from a single-player utility to a multiplayer community. Users can connect with others and view individual activity by directly visiting a friend's personal wall.
@@ -81,7 +80,6 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
 - **Backend:** Follow/Unfollow graph logic, individual user activity retrieval.
 - **Frontend:** Search/Discovery interface, User Profile walls (individual activity view).
 
----
 
  Phase 3: The Social Feed, Deep Engagement & Viral Loops
 **Objective:** Stimulate DAU through an aggregated Social Feed, frictionless social validation (Kudos), and automated sharing mechanics.
