@@ -78,7 +78,7 @@ Planthor Usecase
   - `is_new_user` (boolean) to distinguish between sign-ups and logins.
   - `auth_provider` (Google vs Facebook) to track which platform is driving more acquisition.
 
-# Epic01 - Authentication
+
 ## UC02 - Connect to Strava
 
 **1. Overview**
