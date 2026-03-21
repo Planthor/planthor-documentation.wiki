@@ -78,6 +78,78 @@ Planthor Usecase
   - `is_new_user` (boolean) to distinguish between sign-ups and logins.
   - `auth_provider` (Google vs Facebook) to track which platform is driving more acquisition.
 
+# Epic01 - Authentication
+## UC02 - Connect to Strava
+
+**1. Overview**
+**Feature:** Connect to Strava
+**Primary Actor:** End User (Athlete)
+**Secondary Actor:** Planthor System
+**Tertiary Actor:** Strava API
+
+**2. Business Perspective (Business Analyst Lens)**
+**2.1 Business Objectives**
+- **Data Foundation:** Strava is the core data engine of the Planthor ecosystem. Establishing this connection is an absolute necessity to read sport sessions, calculate running plan compliance, and fuel the social feed.
+- **Athletic Identity Establishment:** Instead of pulling generic profile data from Facebook/Google, Planthor explicitly syncs the user's Name and Avatar directly from their Strava profile. This reinforces the app's aesthetic and branding as a focused tool for athletes.
+
+**2.2 Success Criteria & KPIs**
+- **Connection Completion Rate:** >90% of users who successfully log in via FB/Google complete the Strava connection step during initial onboarding.
+- **Token Freshness:** <5% of daily active users experiencing expired or revoked Strava tokens.
+- **Profile Completeness:** 100% of connected accounts successfully migrate their Strava Display Name and Profile Avatar to their Planthor profile upon first sync.
+
+**3. Pre-Conditions**
+- The user is successfully authenticated into the Planthor application (via Facebook or Google).
+- The Planthor system holds a valid OAuth application license with Strava (Client ID & Client Secret).
+
+**4. Post-Conditions**
+- **Success:** Planthor securely stores the user's `access_token` and `refresh_token` for the Strava API. 
+- **Success (Profile Sync):** The user's Planthor local database profile is updated to explicitly mirror their Strava Name and Strava Avatar. 
+- **Success:** The user is redirected to the User's Dashboard, now ready to utilize all core features.
+- **Failure:** The user profile remains disconnected from Strava. Core features (feeds, plan tracking) remain locked or show blank states.
+
+**5. Main Success Scenario (Happy Path)**
+1. **Trigger:** The app seamlessly redirects a newly registered user to the "Connect your Tracker" onboarding screen.
+2. **System Response:** The screen displays a "Connect with Strava" CTA button, alongside a brief value proposition ("We need this to track your runs against your plan and populate your athletic profile").
+3. **User Action:** The user taps "Connect with Strava".
+4. **System Response:** The application redirects the user to the Strava OAuth authorization portal (web or native app deep link).
+5. **User Action:** The user reviews the requested permissions (`profile:read_all`, `activity:read_all`) and taps "Authorize".
+6. **System Response (Strava):** Strava authenticates the grant and redirects the user back to the Planthor callback URL, providing an authorization code.
+7. **System Response (Planthor):** The backend exchanges the short-lived code for permanent `access_token` and `refresh_token` payloads.
+8. **System Response (Planthor - Identity Sync):** The backend immediately makes a `GET /athlete` request to Strava using the new token. It extracts the `firstname`, `lastname`, and `profile` (Avatar URL) and saves them into the Planthor User Profile database.
+9. **System Response:** The onboarding is marked complete. The user is navigated to the User's Dashboard, fully populated with their Strava identity.
+
+**6. Alternate Flows**
+- **AF1: Subsequent Re-Connection / Settings Panel:**
+  - *Context:* The user previously connected Strava, but the token was revoked (or they manually disconnected it in Settings).
+  - *Flow:* The user triggers the connection from their "Profile > Settings" menu instead of the onboarding flow. Steps 3-8 remain the same, but the post-authorization redirect returns them to the "Settings" menu instead of the Dashboard.
+- **AF2: Existing Avatar Overwrite Rule:**
+  - *Context:* The user updates their Strava avatar later on.
+  - *Flow:* Every time the user logs in, or via a weekly cron job, the system makes a lightweight background check to `GET /athlete` and automatically overwrites the local Planthor database if the Strava Avatar URL has changed.
+
+**7. Exception Flows & Error States**
+**7.1 Client-Side / User-Driven Errors**
+- **EF1: User Denies Access on Strava Portal:**
+  - *Trigger:* The user taps "Cancel" on Strava's authorization screen.
+  - *State:* The user is returned to the Planthor onboarding screen. A hard-stop warning appears: "Strava connection is required to track your running plans and profile. Please try again to continue using Planthor." 
+  - *Recovery:* The "Connect with Strava" button remains the only actionable element.
+
+**7.2 Server-Side / Provider Errors**
+- **EF2: Strava API Rate Limiting / 429 Too Many Requests:**
+  - *Trigger:* The app goes viral, and Planthor exhausts its daily Strava API read limits during peak onboarding.
+  - *State:* The token exchange (Step 7) or identity sync (Step 8) fails.
+  - *Recovery:* The app gracefully fails to the Dashboard, but displays a system-wide banner: "Strava sync is temporarily delayed due to high traffic. We will fetch your profile and runs shortly." The backend queues the identity sync for later.
+- **EF3: Invalid Scope Granted:**
+  - *Trigger:* The user maliciously modifies the OAuth URL parameters, circumventing the required `activity:read_all` scope.
+  - *State:* The backend verifies the token scopes upon return. Realizing it lacks necessary permissions, it rejects the token storage and displays an error: "Insufficient permissions granted. Planthor cannot function without activity access. Please reconnect and leave all boxes checked."
+
+**8. Data & Analytics Requirements (Telemetry)**
+- **Event Tracking:** `view_strava_connect_screen`, `click_connect_strava`, `strava_auth_success`, `strava_auth_denied`, `strava_sync_failure`.
+- **Data Attributes tracked upon save:** 
+  - `time_spent_in_oauth_loop` (seconds).
+  - `profile_sync_success` (boolean - did we successfully pull the Avatar and Name?).
+- **Privacy & Compliance:** Strava `access_tokens` and `refresh_tokens` must be heavily encrypted at rest in the database. When a user deletes their Planthor account, a mandated web request must be sent to Strava to proactively revoke the token, honoring user data deletion rights.
+
+
 
 
 
