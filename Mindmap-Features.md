@@ -24,7 +24,7 @@ mindmap
     View friends wall
     View friends’ activities on Feed
     (Like - Kudos)
-    Share plan progress when sport session complete
+    Auto Share plan progress to feed when sport session complete
   Authentication
     Log-in by Facebook / Google Authentication
     Connect to Strava
