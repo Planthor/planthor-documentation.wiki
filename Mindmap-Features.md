@@ -19,12 +19,12 @@ mindmap
         Title, distance, moving time...
         Sport type
   Social Feed
-    (by name)
+    (Search friend by name)
     Follow friends
     View friends wall
     View friends’ activities on Feed
-    (Kudos)
-    Share plan progress when sport session complete
+    (Like - Kudos)
+    Auto Share plan progress to feed when sport session complete
   Authentication
     Log-in by Facebook / Google Authentication
     Connect to Strava
@@ -83,6 +83,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
   - Follow friends.
   - View friends wall.
   - View friends’ activities on Feed.
+  -Auto share plan progress when sport session completes 
 
 **Resource Allocation:**
 - **DevOps:** Scale Database to support relational feed queries, implement caching (e.g., Redis).
@@ -96,7 +97,6 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
 **Key Features:**
 - **Social Feed:** Kudos (likes on activities).
-- **Dashboard/Feed:** Share plan progress when sport session completes (to social media).
 - **Profile:** Privacy settings (Public vs. Private profiles/activities).
 
 **Resource Allocation:**
