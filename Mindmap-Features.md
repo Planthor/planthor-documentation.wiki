@@ -12,6 +12,8 @@ mindmap
      View Plan
       Plan info / progress
       View complete a Sport activity
+      Manual sync Sport activity
+
 
   EP03- Social Feed
     (Search friend by name)
