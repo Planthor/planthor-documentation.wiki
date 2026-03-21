@@ -7,5 +7,46 @@
 
 # CI/CD & Deployment flow 
 
+GitOps
+
+```mermaid
+graph TD
+    %% Entities
+    Dev([Developer])
+    Registry[(GCP Artifact Registry)]
+    DevDB[(GCP Dev Database)]
+
+    %% GitHub Actions
+    subgraph GitHub [GitHub Actions - App Repo]
+        subgraph CI [CI Pipeline - On PR]
+            PR[Create PR] --> RestoreBuild[Restore & Build]
+            RestoreBuild --> Tests[Run Ephemeral Tests/Lint]
+        end
+        
+        subgraph CD [CD Pipeline - On Merge]
+            Tests -->|Merge to Main| BuildImage[Build Docker Image]
+        end
+    end
+
+    %% GCP Environment
+    subgraph GCP Environment
+        CloudRun{Google Cloud Run}
+        VPC[Direct VPC Egress / Serverless VPC Access]
+    end
+
+    %% Connections
+    BuildImage -->|1. Push Image| Registry
+    BuildImage -->|2. Deploy to Cloud Run| CloudRun
+    Registry -.->|Pulls Image| CloudRun
+    CloudRun -->|3. Routes Traffic securely via| VPC
+    VPC ===|4. Connects to| DevDB
+
+    classDef gcp fill:#e8f0fe,stroke:#4285f4,stroke-width:2px,color:#000;
+    classDef git fill:#f6f8fa,stroke:#24292f,stroke-width:2px,color:#000;
+    class Registry,DevDB,CloudRun,VPC gcp;
+    class CI,CD,GitHub git;
+```
+
+
 # Infrastructure consideration (Dirty Cheap and best practices)
 
