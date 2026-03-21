@@ -11,7 +11,6 @@ mindmap
       Distance / time goals
     Delete plan
     View user's plans list
-    Share to social
     View Plan
       Plan info
       Plan progress
