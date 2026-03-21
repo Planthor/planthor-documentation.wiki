@@ -30,72 +30,71 @@ mindmap
 # Roadmap
  Product Roadmap: Planthor
 
-**Prepared by:** Product Owner (using PM Frameworks)
+**Prepared by:** Product Manager
 **Team Capacity:** 1 Frontend Engineer (FE), 1 Backend Engineer (BE), 1 DevOps Engineer, 1 Product Owner (PO).
 
 ---
 
  1. Prioritization Framework (MoSCoW)
-To maximize our lean team setup, we must focus solely on the "Must-Haves" to validate our core value proposition (creating plans and syncing Strava data) before moving to the "Should-Haves" (social network elements).
+To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW framework. Our primary goal is to validate the core user value (personal training utility) before investing in network effects (social features).
 
-- **Must-Have (MVP):** User Authentication, Strava Sync, Dashboard (View & CRUD Running Plans).
-- **Should-Have (V1.1):** Social Feed foundation (Follow friends, View their activities, Detailed Session View).
-- **Could-Have (V1.2):** Deep Engagement (Kudos, Share externally), Privacy Settings.
+- **Must-Have (MVP):** EP01-Authentication, EP04-Setting (Strava Link), and EP02-Dashboard (Core Plan CRUD and Manual Sync).
+- **Should-Have (V1.1):** EP03-Social Feed foundations (Follow graph, Feed viewing).
+- **Could-Have (V1.2):** Viral Engagement loops (Kudos, Auto-sharing activity).
 
 ---
 
  2. Phased Execution Roadmap
 
- Phase 1: MVP - Core Utility
-**Objective:** Deliver the core utility. A user must be able to log in securely, connect their Strava, and view their personalized running track & plan progress.
+ Phase 1: MVP - Core Utility & Retention Engine
+**Objective:** Deliver the foundational single-player experience. Users must be able to securely authenticate, connect their tracking source (Strava), and visually manage their running plans.
 
 **Key Features:**
-- **Authentication:** FB/Google Login, Connect to Strava APIs, Logout.
-- **Profile:** Base syncing from Strava.
-- **Dashboard Core:** 
-  - Create / Edit running plan (Name, description, sport type, dates, scheduled runs, distance/time goals).
+- **Authentication (EP01):** Log-in by Facebook, Logout.
+- **Settings & Data Integration (EP04):** Link to Strava (OAuth), Delete account (Compliance).
+- **User's Dashboard (EP02):** 
+  - Create / Edit running plan.
   - Delete plan.
   - View user's plans list.
-  - View Plan (Plan info & progress).
+  - View Plan (Plan info / progress).
+  - View complete a Sport activity.
+  - Manual sync Sport activity (Lean initial approach to data ingestion).
 
 **Resource Allocation:**
-- **DevOps:** Setup CI/CD pipeline, provision AWS/GCP resources (database, servers), configure SSL and domain, manage Strava API rate limits.
-- **Backend:** Auth service, Strava Webhooks & Data ingestion engine, Plan CRUD logic, Database Schema.
-- **Frontend:** Landing / Auth flow, Dashboard UI (React/Vue/etc.), Forms with validation (Error states).
+- **DevOps:** CI/CD pipeline setup, DB provisioning, secure credential management (OAuth).
+- **Backend:** Facebook Auth integration, Strava API manual sync endpoints, Plan CRUD logic, User data schema.
+- **Frontend:** Onboarding flows, Settings configuration, Dashboard plan tracker UI.
 
 ---
 
- Phase 2: Social Foundations 
-**Objective:** Introduce retention loops through the social feed, allowing users to see their friends' active sessions inside the app.
+ Phase 2: Social Discovery & Networking Foundations
+**Objective:** Transition from a single-player utility to a multiplayer community. Users can connect with others and view individual activity by directly visiting a friend's personal wall.
 
 **Key Features:**
-- **Dashboard Ext:** View complete sport session (Title, distance, moving time, sport type).
-- **Social Feed:** 
-  - Search/Find by name.
+- **Social Network Core (EP03):** 
+  - Search friend by name.
   - Follow friends.
   - View friends wall.
-  - View friends’ activities on Feed.
-  -Auto share plan progress when sport session completes 
 
 **Resource Allocation:**
-- **DevOps:** Scale Database to support relational feed queries, implement caching (e.g., Redis).
-- **Backend:** Feed generation algorithm, Follow/Unfollow graph logic, Strava event mapping to social feed.
-- **Frontend:** Feed UI scrolling, Friend discovery UI, Activity cards.
+- **DevOps:** Database query optimization for profile lookups and follow/unfollow graphs.
+- **Backend:** Follow/Unfollow graph logic, individual user activity retrieval.
+- **Frontend:** Search/Discovery interface, User Profile walls (individual activity view).
 
 ---
 
- Phase 3: Deep Engagement & Controls 
-**Objective:** Stimulate viral growth through external sharing and user interactions, while keeping user data safe with robust privacy controls.
+ Phase 3: The Social Feed, Deep Engagement & Viral Loops
+**Objective:** Stimulate DAU through an aggregated Social Feed, frictionless social validation (Kudos), and automated sharing mechanics.
 
 **Key Features:**
-- **Social Feed:** Kudos (likes on activities).
-- **Profile:** Privacy settings (Public vs. Private profiles/activities).
+- **Social Feed & Engagement (EP03):** 
+  - View friends' activities on Feed (Aggregated timeline).
+  - Like - Kudos.
+  - Auto Share plan progress to feed when sport session complete.
 
 **Resource Allocation:**
-- **DevOps:** Security hardening, optimization of media sharing.
-- **Backend:** Kudos transactional logic, authorization middleware for Privacy guards.
-- **Frontend:** Kudos micro-animations, Share intents (OS level sharing), Settings UI menus.
-
----
+- **DevOps:** Scale infrastructure for relational feed queries, Redis caching, robust background queues.
+- **Backend:** Feed aggregation algorithms with pagination, Workers for Auto-Share logic, Kudos transactional updates.
+- **Frontend:** Aggregated Feed UI scrolling, Optimistic UI for Kudos, Activity cards, micro-animations.
 
 
