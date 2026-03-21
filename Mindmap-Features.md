@@ -1,38 +1,30 @@
 ```mermaid
 mindmap
 ((Planthor))
-  User's Dashboard
+  EP01-Authentication
+    Log-in by Facebook 
+    Connect to Strava
+    Logout
+
+  EP02 - User's Dashboard
     Create / Edit running plan
-      Plan name
-      Description
-      Sport type
-      (start → end date)
-      Scheduled runs by date
-      Distance / time goals
     Delete plan
     View user's plans list
      View Plan
-      Plan info
-      Plan progress
-      View complete Sport session
-        Title, distance, moving time...
-        Sport type
-  Social Feed
+      Plan info / progress
+      View complete a Sport activity
+
+  EP03- Social Feed
     (Search friend by name)
     Follow friends
     View friends wall
     View friends’ activities on Feed
     (Like - Kudos)
     Auto Share plan progress to feed when sport session complete
-  Authentication
-    Log-in by Facebook 
-    Connect to Strava
-    Logout
-  Profile
-    (sync from Strava)
-    Privacy settings
-      Public
-      Private
+
+  EP04- Setting
+    (Link to Strava)
+    Delete account
 ```
 # Roadmap
  Product Roadmap: Planthor
