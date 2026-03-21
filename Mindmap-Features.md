@@ -83,6 +83,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
   - Follow friends.
   - View friends wall.
   - View friends’ activities on Feed.
+  -Auto share plan progress when sport session completes 
 
 **Resource Allocation:**
 - **DevOps:** Scale Database to support relational feed queries, implement caching (e.g., Redis).
@@ -96,7 +97,6 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
 **Key Features:**
 - **Social Feed:** Kudos (likes on activities).
-- **Dashboard/Feed:** Share plan progress when sport session completes (to social media).
 - **Profile:** Privacy settings (Public vs. Private profiles/activities).
 
 **Resource Allocation:**
