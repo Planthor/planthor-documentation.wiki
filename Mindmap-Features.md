@@ -37,14 +37,14 @@ mindmap
       Private
 ```
 ## Roadmap
-# Product Roadmap: Planthor
+ Product Roadmap: Planthor
 
 **Prepared by:** Product Owner (using PM Frameworks)
 **Team Capacity:** 1 Frontend Engineer (FE), 1 Backend Engineer (BE), 1 DevOps Engineer, 1 Product Owner (PO).
 
 ---
 
-## 1. Prioritization Framework (MoSCoW)
+ 1. Prioritization Framework (MoSCoW)
 To maximize our lean team setup, we must focus solely on the "Must-Haves" to validate our core value proposition (creating plans and syncing Strava data) before moving to the "Should-Haves" (social network elements).
 
 - **Must-Have (MVP):** User Authentication, Strava Sync, Dashboard (View & CRUD Running Plans).
@@ -53,7 +53,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
 ---
 
-## 2. Phased Execution Roadmap
+ 2. Phased Execution Roadmap
 
 ### Phase 1: MVP - Core Utility
 **Objective:** Deliver the core utility. A user must be able to log in securely, connect their Strava, and view their personalized running track & plan progress.
@@ -74,7 +74,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
 ---
 
-### Phase 2: Social Foundations 
+ Phase 2: Social Foundations 
 **Objective:** Introduce retention loops through the social feed, allowing users to see their friends' active sessions inside the app.
 
 **Key Features:**
@@ -92,7 +92,7 @@ To maximize our lean team setup, we must focus solely on the "Must-Haves" to val
 
 ---
 
-### Phase 3: Deep Engagement & Controls 
+ Phase 3: Deep Engagement & Controls 
 **Objective:** Stimulate viral growth through external sharing and user interactions, while keeping user data safe with robust privacy controls.
 
 **Key Features:**
