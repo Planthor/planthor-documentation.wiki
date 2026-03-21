@@ -11,7 +11,7 @@ mindmap
       Distance / time goals
     Delete plan
     View user's plans list
-    View Plan
+     View Plan
       Plan info
       Plan progress
       View complete Sport session
