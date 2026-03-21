@@ -1,6 +1,6 @@
 Planthor Usecase
 # Epic01 - Authentication
-## UC01 - UC01: Log-in by Facebook / Google Account
+## UC01: Log-in by Facebook / Google Account
 
 
  1. Overview
