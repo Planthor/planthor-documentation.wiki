@@ -19,11 +19,11 @@ mindmap
         Title, distance, moving time...
         Sport type
   Social Feed
-    (by name)
+    (Search friend by name)
     Follow friends
     View friends wall
     View friends’ activities on Feed
-    (Kudos)
+    (Like - Kudos)
     Share plan progress when sport session complete
   Authentication
     Log-in by Facebook / Google Authentication
