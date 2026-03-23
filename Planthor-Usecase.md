@@ -225,3 +225,55 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 
 **8. Data & Analytics Requirements**
 * **Event Tracking:** `view_connect_strava_indicator`, `click_connect_strava_indicator`, `strava_oauth_success`, `strava_oauth_cancelled`, `strava_oauth_error`.
+
+## UC03: Create a Plan
+
+**1. Overview**
+* **Epic:** User's Dashboard
+* **Feature:** Single-page form to create a new fitness plan with manual step breakdowns.
+* **Primary Actor:** End User (Athlete)
+
+**2. Business Perspective (Business Analyst Lens)**
+
+**2.1 Business Objectives**
+* **Activation:** Encourage users to declare an active fitness project upon joining to establish stickiness.
+* **Granular Tracking:** By forcing a Sport Type per plan, enable Strava integration to accurately credit distance/time directly into the correct bucket (e.g., swims count toward the swim plan, runs to the run plan).
+
+**2.2 Success Criteria & KPIs**
+* **Plan Creation Completion Rate:** % of users who start creating a plan and successfully save it.
+* **Average Steps per Plan:** Number of smaller steps users add to their overarching goal (a strong indicator of engagement depth).
+
+**3. Pre-Conditions**
+* The user is logged into Planthor system.
+* The user is viewing the Dashboard.
+
+**4. Post-Conditions**
+* **Success:** A new Plan is saved to the database along with its nested steps. The new plan appears immediately in the User's Plans List on the Dashboard.
+
+**5. Main Success Scenario (Happy Path - Single Page Form)**
+
+1. **User Action:** User clicks the "Create New Plan" button on the Dashboard.
+2. **System Response:** System opens the 'Create Plan' single-page view.
+3. **User Action:** User fills out the overarching Plan Goal section: entering **Plan Name** (e.g., "Run 100km in 2026"), selecting **Sport Type** (e.g., Running, Swimming, Walking), setting the Overall **Start Date** and **End Date**, and defining the total **Distance or Time Goal**.
+4. **User Action:** User scrolls down to the 'Milestones/Steps' section and clicks "Add Step".
+5. **System Response:** System dynamically injects a new blank step row into the form.
+6. **User Action:** User enters details for the step (e.g., "Week 1: Run 2km") and assigns a specific deadline/target date for this step.
+7. **User Action:** User repeats steps 4-6 to add all their manually calculated breakdown steps.
+8. **User Action:** User clicks "Save Plan" at the bottom of the form.
+9. **System Response:** System validates that all dates on the smaller steps rigidly fall within the overarching Plan Start/End dates.
+10. **System Response:** System saves the Plan and its sub-steps to the database.
+11. **System Response:** System returns the user to the Dashboard and displays a success toast/banner: "Plan created successfully!". The dynamic new plan is uniquely mapped by its Sport Type and is immediately visible.
+
+**6. Alternate Flows**
+* **AF1: User Abandons Creation**
+    * *Flow:* At any point before step 8, the user clicks physical/UI "Back" or "Cancel".
+    * *System Response:* System prompts a dirty-state warning: "You have unsaved changes. Discard plan?" If user confirms, system discards data and returns user to the Dashboard.
+
+**7. Exception Flows & Error States**
+* **EF1: Step Dates Exceed Overarching Plan Dates**
+    * *State:* At step 9, the system detects a step has a deadline outside the Plan's defined Duration limit.
+    * *System Response:* System blocks the save action, highlights the invalid step row in red, and displays an inline error: "Step dates must fall within the main plan duration."
+
+**8. Data & Analytics Requirements**
+* **Event Tracking:** `click_create_plan_initiate`, `select_sport_type`, `click_add_plan_step`, `error_invalid_plan_dates`, `click_save_plan`, `create_plan_success`.
+
