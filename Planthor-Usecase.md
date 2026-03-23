@@ -75,6 +75,107 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 
 
 
+
+
+## UC02 - Log Out
+
+**1. Overview**
+**Feature:** User Log Out
+**Primary Actor:** End User (Athlete)
+**Secondary Actor:** Planthor System
+**Tertiary Actor:** None
+
+**2. Business Perspective (Business Analyst Lens)**
+**2.1 Business Objectives**
+- **Security & Privacy:** Ensure that athletes can securely terminate their session, especially when using shared devices, to protect their personal health data and Strava integration metrics.
+- **Resource Management:** Efficiently terminate server-side sessions and clean up local cached data to reduce unnecessary background syncing or polling against the Strava API.
+
+**2.2 Success Criteria & KPIs**
+- **Logout Success Rate:** 100% of initiated logouts result in successfully cleared local storage and revoked JWTs.
+- **Support Tickets:** Near-zero support inquiries reporting "unable to log out" or unauthorized access on previously used devices.
+
+**3. Pre-Conditions**
+- The user is currently authenticated and has an active session in the Planthor application.
+- The user is actively using the application (e.g., viewing the User's Dashboard or Settings screen).
+
+**4. Post-Conditions**
+- **Success:** The user's local session token (JWT) is cleared, locally cached personal data is purged, and the backend invalidates the session. The user is redirected to the Login screen.
+- **Failure:** The user remains authenticated, and an error message is presented explaining why the action could not be completed.
+
+**5. Main Success Scenario (Happy Path)**
+1. **Trigger:** The user navigates to the "Profile / Settings" interface and taps the "Log Out" CTA.
+2. **System Response:** The system presents a confirmation modal: "Are you sure you want to log out?"
+3. **User Action:** The user confirms by tapping "Yes, Log Out".
+4. **System Response:** The application sends a `POST /logout` request to the Planthor backend to explicitly invalidate the active JWT.
+5. **System Response (Planthor):** The backend successfully invalidates the token, blacklists it if necessary, and responds with a 200 OK.
+6. **System Response:** The mobile app/web client irreversibly purges all local disk storage (access tokens, locally cached Strava runs, and user profile data) to ensure total privacy.
+7. **System Response:** The application successfully redirects the user to the unauthenticated Login/Sign-Up splash screen.
+
+**6. Alternate Flows**
+- **AF1: Offline Log Out (Forced Local Clear):**
+  - *Context:* The user attempts to log out while in a dead zone or with no active internet connection.
+  - *Flow:* The application identifies the offline state. To prioritize security, it immediately purges all local storage and redirects the user to the Login screen. It simultaneously queues a background task to invalidate the JWT on the server the next time the device regains connectivity, ensuring the token cannot be reused elsewhere.
+
+**7. Exception Flows & Error States**
+**7.1 Client-Side / User-Driven Errors**
+- **EF1: User Cancels Log Out:**
+  - *Trigger:* At the confirmation modal, the user taps "Cancel".
+  - *State:* The modal closes gracefully. The user remains fully authenticated and remains on the Settings screen.
+
+**7.2 Server-Side / Provider Errors**
+- **EF2: Backend Timeout During Log Out:**
+  - *Trigger:* The `POST /logout` request times out due to server latency or outage.
+  - *State:* The application defaults to the Offline Log Out fail-safe (AF1). It clears the local state, visibly logs the user out from their device, and queues the server-side invalidation flag for retry.
+
+**8. Data & Analytics Requirements (Telemetry)**
+- **Event Tracking:** `click_logout`, `logout_confirmed`, `logout_cancelled`, `logout_success_online`, `logout_success_offline`.
+- **Data Attributes tracked upon save:** 
+  - `session_duration` (minutes: calculated time since the last login event).
+- **Privacy & Compliance:** Ensure that the "Log Out" action instantly and irretrievably scrubs local PII (Personally Identifiable Information) from the device cache, fully complying with standard data protection protocols (GDPR/CCPA frameworks).
+
+
+
+# Epic02 - Dashboard
+## UC01: Dashboard Landing & Strava Connection pop-up
+
+ 1. Overview
+* **Epic:** User's Dashboard
+* **Feature:** Initial dashboard load, Strava connection prompt, and plan visualization.
+* **Primary Actor:** End User (Athlete)
+
+ 2. Business Perspective (Business Analyst Lens)
+ 2.1 Business Objectives
+* **Seamless Onboarding:** Encourage users to connect their Strava account immediately without hard-blocking access to the core tool.
+* **Engagement:** Provide immediate visual feedback on their training progress.
+ 2.2 Success Criteria & KPIs
+* **Strava Connection Rate:** >75% of new users connect to Strava within their first session.
+
+ 3. Pre-Conditions
+* The user has logged in successfully via Facebook.
+
+ 4. Post-Conditions
+* **Success:** User connects to Strava or dismisses the prompt, landing on a fully rendered dashboard showing their active/past plans.
+
+ 5. Main Success Scenario (Happy Path - First Login)
+1. **Trigger:** User lands on the dashboard for the very first time.
+2. **System Response:** Display the Dashboard UI in the background, but immediately overlay a Modal Popup: "Connect to Strava to track your progress automatically."
+3. **User Action:** User taps "Connect to Strava".
+4. **System Response:** Initiates Strava OAuth flow. Upon success, returns user to dashboard.
+5. **System Response:** The modal is gone. The top of the dashboard now displays an "Activity Summary" section (enabled by Strava).
+6. **System Response:** Below the summary, the system renders the user's running plans (empty state if none exist).
+
+ 6. Alternate Flows
+* **AF1: User Dismisses Modal (Approach A sequence)**
+    * *Flow:* At step 3, user taps "Ask me later" or closes the modal.
+    * *System Response:* The modal closes. A persistent "Connect to Strava" widget remains visible at the top of the dashboard. The user can view/create plans normally without being blocked.
+
+ 7. Exception Flows & Error States
+* **EF1: Strava Auth Failure:**
+    * *State:* If Strava connection fails, user is returned to the dashboard. An error toast appears: "Failed to connect to Strava. Please try again." The persistent widget remains.
+
+ 8. Data & Analytics Requirements
+* **Event Tracking:** `view_dashboard_first_time`, `view_strava_modal`, `click_connect_strava_modal`, `dismiss_strava_modal`, `click_connect_strava_widget`.
+
 ## UC02 - Connect to Strava
 
 **1. Overview**
@@ -144,105 +245,5 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
   - `time_spent_in_oauth_loop` (seconds).
   - `profile_sync_success` (boolean - did we successfully pull the Avatar and Name?).
 - **Privacy & Compliance:** Strava `access_tokens` and `refresh_tokens` must be heavily encrypted at rest in the database. When a user deletes their Planthor account, a mandated web request must be sent to Strava to proactively revoke the token, honoring user data deletion rights.
-
-
-## UC03 - Log Out
-
-**1. Overview**
-**Feature:** User Log Out
-**Primary Actor:** End User (Athlete)
-**Secondary Actor:** Planthor System
-**Tertiary Actor:** None
-
-**2. Business Perspective (Business Analyst Lens)**
-**2.1 Business Objectives**
-- **Security & Privacy:** Ensure that athletes can securely terminate their session, especially when using shared devices, to protect their personal health data and Strava integration metrics.
-- **Resource Management:** Efficiently terminate server-side sessions and clean up local cached data to reduce unnecessary background syncing or polling against the Strava API.
-
-**2.2 Success Criteria & KPIs**
-- **Logout Success Rate:** 100% of initiated logouts result in successfully cleared local storage and revoked JWTs.
-- **Support Tickets:** Near-zero support inquiries reporting "unable to log out" or unauthorized access on previously used devices.
-
-**3. Pre-Conditions**
-- The user is currently authenticated and has an active session in the Planthor application.
-- The user is actively using the application (e.g., viewing the User's Dashboard or Settings screen).
-
-**4. Post-Conditions**
-- **Success:** The user's local session token (JWT) is cleared, locally cached personal data is purged, and the backend invalidates the session. The user is redirected to the Login screen.
-- **Failure:** The user remains authenticated, and an error message is presented explaining why the action could not be completed.
-
-**5. Main Success Scenario (Happy Path)**
-1. **Trigger:** The user navigates to the "Profile / Settings" interface and taps the "Log Out" CTA.
-2. **System Response:** The system presents a confirmation modal: "Are you sure you want to log out?"
-3. **User Action:** The user confirms by tapping "Yes, Log Out".
-4. **System Response:** The application sends a `POST /logout` request to the Planthor backend to explicitly invalidate the active JWT.
-5. **System Response (Planthor):** The backend successfully invalidates the token, blacklists it if necessary, and responds with a 200 OK.
-6. **System Response:** The mobile app/web client irreversibly purges all local disk storage (access tokens, locally cached Strava runs, and user profile data) to ensure total privacy.
-7. **System Response:** The application successfully redirects the user to the unauthenticated Login/Sign-Up splash screen.
-
-**6. Alternate Flows**
-- **AF1: Offline Log Out (Forced Local Clear):**
-  - *Context:* The user attempts to log out while in a dead zone or with no active internet connection.
-  - *Flow:* The application identifies the offline state. To prioritize security, it immediately purges all local storage and redirects the user to the Login screen. It simultaneously queues a background task to invalidate the JWT on the server the next time the device regains connectivity, ensuring the token cannot be reused elsewhere.
-
-**7. Exception Flows & Error States**
-**7.1 Client-Side / User-Driven Errors**
-- **EF1: User Cancels Log Out:**
-  - *Trigger:* At the confirmation modal, the user taps "Cancel".
-  - *State:* The modal closes gracefully. The user remains fully authenticated and remains on the Settings screen.
-
-**7.2 Server-Side / Provider Errors**
-- **EF2: Backend Timeout During Log Out:**
-  - *Trigger:* The `POST /logout` request times out due to server latency or outage.
-  - *State:* The application defaults to the Offline Log Out fail-safe (AF1). It clears the local state, visibly logs the user out from their device, and queues the server-side invalidation flag for retry.
-
-**8. Data & Analytics Requirements (Telemetry)**
-- **Event Tracking:** `click_logout`, `logout_confirmed`, `logout_cancelled`, `logout_success_online`, `logout_success_offline`.
-- **Data Attributes tracked upon save:** 
-  - `session_duration` (minutes: calculated time since the last login event).
-- **Privacy & Compliance:** Ensure that the "Log Out" action instantly and irretrievably scrubs local PII (Personally Identifiable Information) from the device cache, fully complying with standard data protection protocols (GDPR/CCPA frameworks).
-
-
-
-# Epic02 - Dashboard
-## UC01: Dashboard Landing & Strava Connection
-
- 1. Overview
-* **Epic:** User's Dashboard
-* **Feature:** Initial dashboard load, Strava connection prompt, and plan visualization.
-* **Primary Actor:** End User (Athlete)
-
- 2. Business Perspective (Business Analyst Lens)
- 2.1 Business Objectives
-* **Seamless Onboarding:** Encourage users to connect their Strava account immediately without hard-blocking access to the core tool.
-* **Engagement:** Provide immediate visual feedback on their training progress.
- 2.2 Success Criteria & KPIs
-* **Strava Connection Rate:** >75% of new users connect to Strava within their first session.
-
- 3. Pre-Conditions
-* The user has logged in successfully via Facebook.
-
- 4. Post-Conditions
-* **Success:** User connects to Strava or dismisses the prompt, landing on a fully rendered dashboard showing their active/past plans.
-
- 5. Main Success Scenario (Happy Path - First Login)
-1. **Trigger:** User lands on the dashboard for the very first time.
-2. **System Response:** Display the Dashboard UI in the background, but immediately overlay a Modal Popup: "Connect to Strava to track your progress automatically."
-3. **User Action:** User taps "Connect with Strava".
-4. **System Response:** Initiates Strava OAuth flow. Upon success, returns user to dashboard.
-5. **System Response:** The modal is gone. The top of the dashboard now displays an "Activity Summary" section (enabled by Strava).
-6. **System Response:** Below the summary, the system renders the user's running plans (empty state if none exist).
-
- 6. Alternate Flows
-* **AF1: User Dismisses Modal (Approach A sequence)**
-    * *Flow:* At step 3, user taps "Ask me later" or closes the modal.
-    * *System Response:* The modal closes. A persistent "Connect to Strava" widget remains visible at the top of the dashboard. The user can view/create plans normally without being blocked.
-
- 7. Exception Flows & Error States
-* **EF1: Strava Auth Failure:**
-    * *State:* If Strava connection fails, user is returned to the dashboard. An error toast appears: "Failed to connect to Strava. Please try again." The persistent widget remains.
-
- 8. Data & Analytics Requirements
-* **Event Tracking:** `view_dashboard_first_time`, `view_strava_modal`, `click_connect_strava_modal`, `dismiss_strava_modal`, `click_connect_strava_widget`.
 
 
