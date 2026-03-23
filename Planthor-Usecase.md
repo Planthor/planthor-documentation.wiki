@@ -204,7 +204,45 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 
 
 
+# Epic02 - Dashboard
+## UC01: Dashboard Landing & Strava Connection
 
+ 1. Overview
+* **Epic:** User's Dashboard
+* **Feature:** Initial dashboard load, Strava connection prompt, and plan visualization.
+* **Primary Actor:** End User (Athlete)
 
+ 2. Business Perspective (Business Analyst Lens)
+ 2.1 Business Objectives
+* **Seamless Onboarding:** Encourage users to connect their Strava account immediately without hard-blocking access to the core tool.
+* **Engagement:** Provide immediate visual feedback on their training progress.
+ 2.2 Success Criteria & KPIs
+* **Strava Connection Rate:** >75% of new users connect to Strava within their first session.
+
+ 3. Pre-Conditions
+* The user has logged in successfully via Facebook.
+
+ 4. Post-Conditions
+* **Success:** User connects to Strava or dismisses the prompt, landing on a fully rendered dashboard showing their active/past plans.
+
+ 5. Main Success Scenario (Happy Path - First Login)
+1. **Trigger:** User lands on the dashboard for the very first time.
+2. **System Response:** Display the Dashboard UI in the background, but immediately overlay a Modal Popup: "Connect to Strava to track your progress automatically."
+3. **User Action:** User taps "Connect with Strava".
+4. **System Response:** Initiates Strava OAuth flow. Upon success, returns user to dashboard.
+5. **System Response:** The modal is gone. The top of the dashboard now displays an "Activity Summary" section (enabled by Strava).
+6. **System Response:** Below the summary, the system renders the user's running plans (empty state if none exist).
+
+ 6. Alternate Flows
+* **AF1: User Dismisses Modal (Approach A sequence)**
+    * *Flow:* At step 3, user taps "Ask me later" or closes the modal.
+    * *System Response:* The modal closes. A persistent "Connect to Strava" widget remains visible at the top of the dashboard. The user can view/create plans normally without being blocked.
+
+ 7. Exception Flows & Error States
+* **EF1: Strava Auth Failure:**
+    * *State:* If Strava connection fails, user is returned to the dashboard. An error toast appears: "Failed to connect to Strava. Please try again." The persistent widget remains.
+
+ 8. Data & Analytics Requirements
+* **Event Tracking:** `view_dashboard_first_time`, `view_strava_modal`, `click_connect_strava_modal`, `dismiss_strava_modal`, `click_connect_strava_widget`.
 
 
