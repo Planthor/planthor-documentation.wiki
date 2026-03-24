@@ -8,8 +8,6 @@ erDiagram
   MEMBER ||--o{ PERSONALGOAL : has
   PERSONALGOAL ||--|| GOAL : "is a"
   GOAL ||--o{ ACTIVITYLOG : "has multiple"
-  GOAL }o--|| PERIOD : has
-  PERIOD }o--|| PERIODTYPE : has
   GOAL ||--o| SPORTGOAL : "could be a"
   ACTIVITYLOG ||--|| StraveActivityLog: link
 
@@ -42,7 +40,6 @@ erDiagram
     string name
     string unit
     number target
-    id periodId
     boolean completed "Goal auto completed when current aggregate meet the target"
     boolean enableActivityLog "default True"
     string status "An identify string for i18n, storing status of a goal (ex: PLANNED - not start yet, ACTIVE - Goal start tracking, EXCEED - reached deadline but still active, CLOSED - no longer Active)"
@@ -60,24 +57,6 @@ erDiagram
     id activityLogId PK
     id StraveActivityLog
     datetime completedDate "in UTC, default is Created Date"
-    complex audit
-  }
-
-  PERIOD {
-    datetime from "UTC time start period"
-    datetime to "UTC time end period"
-    datetime startDateLocal
-    datetime endDateLocal
-    string timezone "Snapshotted at creation time"
-    string name PK "Defined by [type]-[period][Ex: Y-Y2024, Q-Q3Y2024, M-M05Y2024, W-W25Y2024, CD-F20240624T20241125]"
-    string periodtypeId
-    complex audit
-  }
-
-  PERIODTYPE {
-    string id PK "Short hand of the TYPE like Y-Year, Q-Quarter, M-Month, W-WEEK"
-    string name "YEAR/QUARTER/MONTH/WEEK/CUSTOMDATE"
-    string description "Explain each Period TYPE explicitly"
     complex audit
   }
 ```
