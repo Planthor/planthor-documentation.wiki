@@ -17,7 +17,7 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 - *Note:* We intentionally do NOT pull the user's name or avatar from this social account, deferring identity and profile generation to the subsequent "Connect to Strava" step to ensure our app's ecosystem feels athletic-first rather than generic-social.
 
 > [!CAUTION]
-> We still need to pull the user's name and avatar from social account for login authentication, to fast onboarding user without the need to manually setup avatar, name. For goal-link authentication purpose (strava, github) we just need to have the username to know which account of facebook is link to which account of strava
+> Trung note: We still need to pull the user's name and avatar from social account for login authentication, to fast-onboarding user without the need to manually setup avatar, name. For goal-link authentication purpose (Strava, Github) we just need to have the username to know which account of Facebook is link to which account of strava
 
  2.2 Success Criteria & KPIs
 - **Sign-Up Conversion Rate:** >85% of users who click "Continue with Facebook" successfully complete the login or sign-up process and reach the Strava connection step.
