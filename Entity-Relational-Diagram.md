@@ -3,12 +3,12 @@
 ```mermaid
 erDiagram
   MEMBER ||--|{ SIGNINIDENTITY : "can login by"
-  MEMBER ||--o{ LIKE : "can like goals"
-  LIKE }o--|| GOAL : "can be liked by members"
-  MEMBER ||--o{ PERSONALGOAL : has
-  PERSONALGOAL ||--|| GOAL : "is a"
-  GOAL ||--o{ ACTIVITYLOG : "has multiple"
-  GOAL ||--o| SPORTGOAL : "could be a"
+  MEMBER ||--o{ LIKE : "can like plans"
+  LIKE }o--|| PLAN : "can be liked by members"
+  MEMBER ||--o{ PERSONALPLAN : has
+  PERSONALPLAN ||--|| PLAN : "is a"
+  PLAN ||--o{ ACTIVITYLOG : "has multiple"
+  PLAN ||--o| SPORTPLAN : "could be a"
   ACTIVITYLOG ||--|| StraveActivityLog: link
 
   MEMBER {
@@ -23,7 +23,7 @@ erDiagram
     complex audit
   }
 
-  PERSONALGOAL {
+  PERSONALPLAN {
     id memberId
     boolean displayOnProfile "Default True"
     int prioritize "0-99 is the highest priority"
@@ -31,23 +31,23 @@ erDiagram
   }
 
   LIKE {
-    id goalId
+    id planId
     id fromMemberId
     complex audit
   }
 
-  GOAL {
+  PLAN {
     string name
     string unit
     number target
-    boolean completed "Goal auto completed when current aggregate meet the target"
+    boolean completed "Plan auto completed when current aggregate meet the target"
     boolean enableActivityLog "default True"
-    string status "An identify string for i18n, storing status of a goal (ex: PLANNED - not start yet, ACTIVE - Goal start tracking, EXCEED - reached deadline but still active, CLOSED - no longer Active)"
+    string status "An identify string for i18n, storing status of a Plan (ex: PLANNED - not start yet, ACTIVE - Plan start tracking, EXCEED - reached deadline but still active, CLOSED - no longer Active)"
     int likeCount
     complex audit
   }
 
-  SPORTGOAL {
+  SPORTPLAN {
     string unit "Default kilometer"
     list sportType "Default ALL, Use Strava Sport Types semi-colon separator"
   }
