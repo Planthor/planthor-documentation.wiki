@@ -27,7 +27,7 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 > Trung note: This is important info, but we need to move this to different Page, so we have a clear Use Case information.
 
 3. Pre-Conditions
-- The user has installed the Planthor application or navigated to the Planthor web portal.
+- The user has installed the Planthor mobile application.
 - The user is currently unauthenticated (logged out).
 - The user possesses a valid, active Facebook account.
 
