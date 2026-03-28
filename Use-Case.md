@@ -23,6 +23,8 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 - **Sign-Up Conversion Rate:** >85% of users who click "Continue with Facebook" successfully complete the login or sign-up process and reach the Strava connection step.
 - **Adoption Rate:** >70% of total user base opts for Social Login over traditional Email/Password (if offered).
 
+> [!CAUTION]
+> Trung note: This is important info, but we need to move this to different Page, so we have a clear Use Case information.
 
 3. Pre-Conditions
 - The user has installed the Planthor application or navigated to the Planthor web portal.
