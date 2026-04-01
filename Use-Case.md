@@ -2,12 +2,6 @@
 ## UC01: Log-in by Facebook Account
 UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=EbUI3T9PcDe4hQva-1
 
-> [!CAUTION]
-> Trung note: We still need to pull the user's name and avatar from social account for login authentication, to fast-onboarding user without the need to manually setup avatar, name. For goal-link authentication purpose (Strava, Github) we just need to have the username to know which account of Facebook is link to which account of strava
-
-> [!CAUTION]
-> Trung note: This is important info, but we need to move this to different Page, so we have a clear Use Case information.
-
 | Section | Details |
 | :--- | :--- |
 | **UC01** | **Log-in by Facebook Account** |
