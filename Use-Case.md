@@ -2,6 +2,7 @@
 ## UC01: Log-in by Facebook Account
 UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=EbUI3T9PcDe4hQva-1
 
+
 | Section | Details |
 | :--- | :--- |
 | **UC01** | **Log-in by Facebook Account** |
@@ -78,7 +79,7 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 ---
 
 ## UC03: Create a Plan
-
+UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&t=n2q6LCLz7mVUijaU-0
 | Section | Details |
 | :--- | :--- |
 | **UC03** | **Create a Plan** |
@@ -91,5 +92,25 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 | **Exceptions** | **General (EF1):** User leaves mandatory fields blank -> System prevents save and highlights required inline fields natively within the UI. |
 | **Alternate Flows** | **Step 2 (AF1):** User Abandons Creation - User taps physical/UI "Back" or "Cancel" before saving. System reliably prompts dirty-state warning: "You have unsaved changes. Discard plan?" If user explicit confirms, system discards data and returns user to the Dashboard. |
 | **Business Rules** | • **BR1 (Flat Structure):** A plan is a single-level entity defined strictly by Start/End Date, Sport Type, and Goal. It does not contain hierarchical nested child steps.<br>• **BR2 (Concurrent Overlapping):** A user may have multiple active plans for the exact same Sport Type with overlapping date ranges.<br>• **BR3 (Ghost Aggregate Pattern):** System must NOT store a hardcoded progress value inside the `Plan` record. Progress is explicitly calculated dynamically on-read by summing raw activities matching the criteria. |
+| **UI Components & Rules** | • **Plan Name Input**: Text field for the plan's custom name. *Rule:* Mandatory string, max 50 characters.<br>• **Sport Type Dropdown**: Selectable list for the activity. *Rule:* Mandatory selection, options: Run, Walk, Swim, Ride; default is "Run".<br>• **Target Distance Input**: Numeric input with unit label. *Rule:* Mandatory numeric, must be a positive number > 0.<br>• **Start Date Picker**: Calendar input for start date. *Rule:* Mandatory date, defaults to Today.<br>• **End Date Picker**: Calendar input for finish date. *Rule:* Mandatory date, must be $\ge$ Start Date.<br>• **Save Plan Button**: Primary CTA to submit. *Rule:* Validates all inputs on tap; disables or blocks submission if any mandatory fields are invalid/empty. |
 | **Target KPI** | • Plan Creation Completion Rate: % of users who start creating a plan and successfully explicitly save it.<br>• Average Plans per User: Number of plans users natively create (indicator of engagement depth). |
 
+
+---
+
+## UC04: View Active Plans
+
+| Section | Details |
+| :--- | :--- |
+| **UC04** | **View Active Plans** |
+| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Primary User Engagement |
+| **Description** | The central dashboard view serving as the user's primary interface. It displays the comprehensive list of active fitness plans and their dynamically calculated current progress based on the Ghost Aggregate architectural pattern. |
+| **Precondition** | • The user is successfully authenticated.<br>• The user has at least one active plan (to view the populated state). |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Opens the app and click on the primary Plans tab.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Fetches the user's active Plan records from the backend.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Computes on-the-fly Ghost Aggregate progress (activities belonging to the plan's timeframe and sport type).<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.3 System** - Renders the Active Plans list with visual progress indicators. |
+| **Postcondition** | The user receives a real-time snapshot of their ongoing progress across all active fiat goals. |
+| **Exceptions** | **General (EF1):** Network failure during fetch -> System displays a toast: "Failed to update data - Please try again". Dashboard continues to show cached data with an offline indicator. |
+| **Alternate Flows** | **Alternate (AF1):** Empty State -> If the user has zero active plans, the system displays a "No active plans yet" placeholder/illustration. |
+| **Business Rules** | • **BR1 (Ghost Aggregate Enforcement):** Plan progress is NEVER stored as a static column. The system dynamically sums matching activities occurring within the Plan's `StartDate` and `EndDate`.<br>• **BR2 (Over-Achievement Logic):** Progress calculation natively allows >100% completion (e.g., 120% / 12 out of 10 walks) without breaking UI limits or capping the aggregate sum.<br>• **BR3 (Progress Ring Color Code):** The ring and icon are Blue while in-progress (<100%) and instantly transition to Green upon reaching/surpassing the 100% threshold. |
+| **UI Components & Rules** | • **Connection Status Badge**: Pill indicator. *Rule:* Conditional display; only shows "Not Connected" if the user hasn't successfully linked an external sync source (like Strava).<br>• **Plan Card**: Container for a single plan. *Rule:* Scrollable vertically. Ordered by closest End Date.<br>• **Sport Progress Ring**: Circular indicator around the sport icon. *Rule:* The stroke arc dynamically fills based on progress %. It becomes a full Green ring if >= 100%.<br>• **Metric Display (Value / Target)**: "40 / 100 km" format. *Rule:* The numerator is the exact Ghost Aggregate calculation; unit label dynamically maps to the target.<br>• **Percentage Achieved Text**: Text string displaying the percentage. *Rule:* Displays Blue text for <100%, Green text for >= 100%.<br>• **Completion State Icons**: Contextual visual flair. *Rule:* Displays a green 'checkmark' upon hitting exactly 100%, and a green 'celebration/party popper' icon if the user over-achieves (>100%).<br>• **Details Button**: Secondary CTA on each card. *Rule:* Navigates to a detailed analytical breakdown of that specific plan's underlying activities.<br>• **View All Plans Link**: Inline text link at the list bottom. *Rule:* Navigates the user to their historical / paginated plans archive view.<br>• **Create Plan FAB (+)**: Persistent Floating Action Button. *Rule:* Primary core CTA mapped directly to trigger UC03 (Create a Plan). |
+| **Target KPI** | • >80% DAU/MAU engage heavily with this specific screen.<br>• High CTR (Click-Through Rate) on the interior 'Details' CTA. |
