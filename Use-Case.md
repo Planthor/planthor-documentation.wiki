@@ -98,7 +98,7 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 | **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
 | **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
 
-## UC05: View Plan Details
+## UC04: View Plan Details
 
 | Section | Details |
 | :--- | :--- |
