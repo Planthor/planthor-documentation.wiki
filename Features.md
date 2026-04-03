@@ -6,7 +6,7 @@ mindmap
     Log-in by Facebook 
     Logout
 
-  EP02 - User's Dashboard
+  EP02 - Plan's Dashboard
     Create / Edit running plan
     Delete plan
     View user's plans list
