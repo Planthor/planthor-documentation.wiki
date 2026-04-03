@@ -39,51 +39,34 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 
 ---
 
-# Epic02 - Dashboard
-## UC01: Dashboard Landing & Strava Connection pop-up
+# Epic02 - Plan dashboard
+
+## UC01: View Active Plans
 
 | Section | Details |
 | :--- | :--- |
-| **UC01** | **Dashboard Landing & Strava Connection pop-up** |
-| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Seamless Onboarding & Engagement |
-| **Description** | Initial dashboard load prompting the user to connect their Strava account to visualize their running progression natively. |
-| **Precondition** | • The user has logged in successfully via Facebook. |
-| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
-| **Ordinary Sequence** | **1. User** - Lands on the dashboard for the very first time.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Displays Dashboard UI in background, immediately overlaying a Modal Popup: "Connect to Strava to track your progress automatically."<br>**2. User** - Taps "Connect to Strava".<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Initiates Strava OAuth flow.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.2 External provider - Strava** - Authenticates the user and returns info.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.3 System** - Returns user to dashboard, the modal is fully gone.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.4 System** - Top of dashboard now securely displays an "Activity Summary" section.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.5 System** - Below summary, system renders the user's running plans (empty state if none exist). |
-| **Postcondition** | User connects to Strava or dismisses the prompt, landing on a fully rendered dashboard showing their active/past plans. |
-| **Exceptions** | **Step 2.1 (EF1):** Strava Auth Failure -> User is returned to dashboard. Error toast appears: "Failed to connect to Strava. Please try again." The persistent widget remains. |
-| **Alternate Flows** | **Step 2 (AF1):** User Dismisses Modal - Taps "Ask me later" or closes modal. System closes the modal. A persistent "Connect to Strava" widget remains visible at the top. User can view/create plans normally without being blocked. |
-| **Business Rules** | • Encourage users to connect Strava immediately without hard-blocking access to the core tracking tool. |
-| **Target KPI** | • >75% of new users explicitly connect to Strava within their first session. |
+| **UC01** | **View Active Plans** |
+| **Dependencies** | • *Epic02* Plan dashboard <br> • *Objective* Primary User Engagement |
+| **Description** | The central dashboard view serving as the user's primary interface. It displays the comprehensive list of active fitness plans and their dynamically calculated current progress based on the Ghost Aggregate architectural pattern. |
+| **Precondition** | • The user is successfully authenticated.<br>• The user has at least one active plan (to view the populated state). |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Opens the app and click on the primary Plans tab.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Fetches the user's active Plan records from the backend.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Computes on-the-fly Ghost Aggregate progress (activities belonging to the plan's timeframe and sport type).<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.3 System** - Renders the Active Plans list with visual progress indicators. |
+| **Postcondition** | The user receives a real-time snapshot of their ongoing progress across all active fiat goals. |
+| **Exceptions** | **General (EF1):** Network failure during fetch -> System displays a toast: "Failed to update data - Please try again". Dashboard continues to show cached data with an offline indicator. |
+| **Alternate Flows** | **Alternate (AF1):** Empty State -> If the user has zero active plans, the system displays a "No active plans yet" placeholder/illustration. |
+| **Business Rules** | • **BR1 (Ghost Aggregate Enforcement):** Plan progress is NEVER stored as a static column. The system dynamically sums matching activities occurring within the Plan's `StartDate` and `EndDate`.<br>• **BR2 (Over-Achievement Logic):** Progress calculation natively allows >100% completion (e.g., 120% / 12 out of 10 walks) without breaking UI limits or capping the aggregate sum.<br>• **BR3 (Progress Ring Color Code):** The ring and icon are Blue while in-progress (<100%) and instantly transition to Green upon reaching/surpassing the 100% threshold. |
+| **UI Components & Rules** | • **Connection Status Badge**: Pill indicator. *Rule:* Conditional display; only shows "Not Connected" if the user hasn't successfully linked an external sync source (like Strava).<br>• **Plan Card**: Container for a single plan. *Rule:* Scrollable vertically. Ordered by closest End Date.<br>• **Sport Progress Ring**: Circular indicator around the sport icon. *Rule:* The stroke arc dynamically fills based on progress %. It becomes a full Green ring if >= 100%.<br>• **Metric Display (Value / Target)**: "40 / 100 km" format. *Rule:* The numerator is the exact Ghost Aggregate calculation; unit label dynamically maps to the target.<br>• **Percentage Achieved Text**: Text string displaying the percentage. *Rule:* Displays Blue text for <100%, Green text for >= 100%.<br>• **Completion State Icons**: Contextual visual flair. *Rule:* Displays a green 'checkmark' upon hitting exactly 100%, and a green 'celebration/party popper' icon if the user over-achieves (>100%).<br>• **Details Button**: Secondary CTA on each card. *Rule:* Navigates to a detailed analytical breakdown of that specific plan's underlying activities.<br>• **View All Plans Link**: Inline text link at the list bottom. *Rule:* Navigates the user to their historical / paginated plans archive view.<br>• **Create Plan FAB (+)**: Persistent Floating Action Button. *Rule:* Primary core CTA mapped directly to trigger UC02 (Create a Plan). |
+| **Target KPI** | • >80% DAU/MAU engage heavily with this specific screen.<br>• High CTR (Click-Through Rate) on the interior 'Details' CTA. |
 
 
 ---
 
-## UC02: Strava Connection Prompt
-
-| Section | Details |
-| :--- | :--- |
-| **UC02** | **Strava Connection Prompt** |
-| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Conversion & Data Enrichment |
-| **Description** | Persistent Strava connection indicator and explicit OAuth integration flow for users who skipped the initial onboarding modal. |
-| **Precondition** | • The user is logged into Planthor via Facebook.<br>• The user has *not* connected their Strava account.<br>• The user is viewing the Dashboard. |
-| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
-| **Ordinary Sequence** | **1. User** - Views Dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Detects no active Strava OAuth token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Displays a persistent "Connect Strava" indicator banner/button at the top of the dashboard.<br>**2. User** - Taps the "Connect Strava" indicator.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Halts any background polling, initiates Strava OAuth flow, and redirects the user to the Strava authorization screen.<br>**3. User** - Explicitly grants Planthor permission to access their Strava data.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Strava** - Redirects user back to Planthor with authorization code.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Exhanges code for access/refresh token and seamlessly links it to the profile.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Returns user to the native Dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Removes "Connect Strava" indicator. Unlocks Activity Summary section, populating it with recent Strava performance data. |
-| **Postcondition** | User's Strava account is connected. The indicator is removed from the dashboard, and Strava activity summaries are fetched and displayed. |
-| **Exceptions** | **Step 3.2 (EF1):** Token Exchange Failure / API Timeout -> User is returned to Dashboard. Warning toast appears: "Failed to connect to Strava. Please try again later." Indicator remains visible for future retry. |
-| **Alternate Flows** | **Step 3 (AF1):** User Cancels Authorization - Taps "Cancel" on Strava auth screen. User receives System redirect back to Planthor Dashboard. Toast notification: "Strava connection cancelled." Indicator remains visible. |
-| **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
-| **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
-
-
----
-
-## UC03: Create a Plan
+## UC02: Create a Plan
 UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&t=n2q6LCLz7mVUijaU-0
 | Section | Details |
 | :--- | :--- |
-| **UC03** | **Create a Plan** |
-| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Activation & Granular Tracking |
+| **UC02** | **Create a Plan** |
+| **Dependencies** | • *Epic02* Plan dashboard <br> • *Objective* Activation & Granular Tracking |
 | **Description** | Single-page form enabling an athlete to strictly declare a new 1-level fiat fitness project mapped by Sport Type to establish app stickiness. |
 | **Precondition** | • The user is logged into the Planthor system.<br>• The user is viewing the Dashboard. |
 | **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
@@ -99,19 +82,18 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 
 ---
 
-## UC04: View Active Plans
+## UC03: Strava Connection Prompt
 
 | Section | Details |
 | :--- | :--- |
-| **UC04** | **View Active Plans** |
-| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Primary User Engagement |
-| **Description** | The central dashboard view serving as the user's primary interface. It displays the comprehensive list of active fitness plans and their dynamically calculated current progress based on the Ghost Aggregate architectural pattern. |
-| **Precondition** | • The user is successfully authenticated.<br>• The user has at least one active plan (to view the populated state). |
-| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
-| **Ordinary Sequence** | **1. User** - Opens the app and click on the primary Plans tab.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Fetches the user's active Plan records from the backend.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Computes on-the-fly Ghost Aggregate progress (activities belonging to the plan's timeframe and sport type).<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.3 System** - Renders the Active Plans list with visual progress indicators. |
-| **Postcondition** | The user receives a real-time snapshot of their ongoing progress across all active fiat goals. |
-| **Exceptions** | **General (EF1):** Network failure during fetch -> System displays a toast: "Failed to update data - Please try again". Dashboard continues to show cached data with an offline indicator. |
-| **Alternate Flows** | **Alternate (AF1):** Empty State -> If the user has zero active plans, the system displays a "No active plans yet" placeholder/illustration. |
-| **Business Rules** | • **BR1 (Ghost Aggregate Enforcement):** Plan progress is NEVER stored as a static column. The system dynamically sums matching activities occurring within the Plan's `StartDate` and `EndDate`.<br>• **BR2 (Over-Achievement Logic):** Progress calculation natively allows >100% completion (e.g., 120% / 12 out of 10 walks) without breaking UI limits or capping the aggregate sum.<br>• **BR3 (Progress Ring Color Code):** The ring and icon are Blue while in-progress (<100%) and instantly transition to Green upon reaching/surpassing the 100% threshold. |
-| **UI Components & Rules** | • **Connection Status Badge**: Pill indicator. *Rule:* Conditional display; only shows "Not Connected" if the user hasn't successfully linked an external sync source (like Strava).<br>• **Plan Card**: Container for a single plan. *Rule:* Scrollable vertically. Ordered by closest End Date.<br>• **Sport Progress Ring**: Circular indicator around the sport icon. *Rule:* The stroke arc dynamically fills based on progress %. It becomes a full Green ring if >= 100%.<br>• **Metric Display (Value / Target)**: "40 / 100 km" format. *Rule:* The numerator is the exact Ghost Aggregate calculation; unit label dynamically maps to the target.<br>• **Percentage Achieved Text**: Text string displaying the percentage. *Rule:* Displays Blue text for <100%, Green text for >= 100%.<br>• **Completion State Icons**: Contextual visual flair. *Rule:* Displays a green 'checkmark' upon hitting exactly 100%, and a green 'celebration/party popper' icon if the user over-achieves (>100%).<br>• **Details Button**: Secondary CTA on each card. *Rule:* Navigates to a detailed analytical breakdown of that specific plan's underlying activities.<br>• **View All Plans Link**: Inline text link at the list bottom. *Rule:* Navigates the user to their historical / paginated plans archive view.<br>• **Create Plan FAB (+)**: Persistent Floating Action Button. *Rule:* Primary core CTA mapped directly to trigger UC03 (Create a Plan). |
-| **Target KPI** | • >80% DAU/MAU engage heavily with this specific screen.<br>• High CTR (Click-Through Rate) on the interior 'Details' CTA. |
+| **UC03** | **Strava Connection Prompt** |
+| **Dependencies** | • *Epic02* Plan dashboard <br> • *Objective* Conversion & Data Enrichment |
+| **Description** | Persistent Strava connection indicator and explicit OAuth integration flow for users who skipped the initial onboarding modal. |
+| **Precondition** | • The user is logged into Planthor via Facebook.<br>• The user has *not* connected their Strava account.<br>• The user is viewing the Dashboard. |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
+| **Ordinary Sequence** | **1. User** - Views Dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Detects no active Strava OAuth token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Displays a persistent "Connect Strava" indicator banner/button at the top of the dashboard.<br>**2. User** - Taps the "Connect Strava" indicator.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Halts any background polling, initiates Strava OAuth flow, and redirects the user to the Strava authorization screen.<br>**3. User** - Explicitly grants Planthor permission to access their Strava data.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Strava** - Redirects user back to Planthor with authorization code.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Exhanges code for access/refresh token and seamlessly links it to the profile.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Returns user to the native Dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Removes "Connect Strava" indicator. Unlocks Activity Summary section, populating it with recent Strava performance data. |
+| **Postcondition** | User's Strava account is connected. The indicator is removed from the dashboard, and Strava activity summaries are fetched and displayed. |
+| **Exceptions** | **Step 3.2 (EF1):** Token Exchange Failure / API Timeout -> User is returned to Dashboard. Warning toast appears: "Failed to connect to Strava. Please try again later." Indicator remains visible for future retry. |
+| **Alternate Flows** | **Step 3 (AF1):** User Cancels Authorization - Taps "Cancel" on Strava auth screen. User receives System redirect back to Planthor Dashboard. Toast notification: "Strava connection cancelled." Indicator remains visible. |
+| **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
+| **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
