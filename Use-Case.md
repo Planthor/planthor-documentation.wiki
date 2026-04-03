@@ -97,3 +97,21 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 | **Alternate Flows** | **Step 3 (AF1):** User Cancels Authorization - Taps "Cancel" on Strava auth screen. User receives System redirect back to Planthor Plan dashboard. Toast notification: "Strava connection cancelled." Indicator remains visible. |
 | **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
 | **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
+
+## UC05: View Plan Details
+
+| Section | Details |
+| :--- | :--- |
+| **UC05** | **View Plan Details** |
+| **Dependencies** | • *Epic02* Dashboard <br> • *Objective* Growth & Performance Analysis |
+| **Description** | A drill-down view for a specific plan providing a chronological breakdown of every individual activity contributing to the total progress. It enables athletes to audit their performance logs and manage the plan's metadata. |
+| **Precondition** | • The user is authenticated.<br>• The user has at least one active plan.<br>• The user has tapped the "Details" CTA on a plan card (UC04). |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Taps "Details" on an active plan card in the Dashboard.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Transitions to the 'Plan Details' view for the selected ID.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Fetches all activities from the user's linked providers (e.g., Strava).<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.3 System** - Filters raw activities by the Plan's `SportType` and `Timeframe` (Start/End Date).<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.4 System** - Renders the top-level progress summary and the chronological Activity Ledger. |
+| **Postcondition** | The user audits the specific activities feeding into their plan and can optionally initiate modification or deletion. |
+| **Exceptions** | **Step 1.2 (EF1):** External API Error -> System displays a warning banner: "Linked provider (Strava) currently unavailable. Showing cached activity logs." |
+| **Alternate Flows** | **Alternate (AF1):** Empty Ledger -> If no activities currently match the plan criteria, the ledger displays: "No matching activities found for this period. Keep moving!" |
+| **Business Rules** | • **BR1 (Strict Filtering):** Only activities whose timestamp falls within [StartDate, EndDate] (inclusive) and match the Plan's `SportType` are listed.<br>• **BR2 (Read-Only Activities):** Individual activities in the ledger are read-only; they cannot be edited or deleted within Planthor to maintain data integrity with the external source.<br>• **BR3 (Dynamic Recalculation):** Any change to the Plan's metadata (e.g., extending the End Date) must trigger an immediate recalculation of the Ghost Aggregate and refresh the ledger. |
+| **UI Components & Rules** | • **Plan Summary Header**: Top-level visual container. *Rule:* Mirrors the Dashboard card layout showing progress ring, metric (40/100km), and percentage.<br>• **Overflow Menu (Three-Dots)**: Header action icon. *Rule:* Contains "Edit Plan" and "Delete Plan" options.<br>• **Activity Ledger**: Chronological list of activities (Newest first). *Rule:* Scrollable vertically.<br>• **Performance Card**: Single entry in the ledger. *Rule:* Displays **Date**, **Title**, **Distance** (km/miles), **Duration** (hh:mm:ss), and **Pace/Speed** (min/km or km/h).<br>• **Back Navigation**: Header left icon. *Rule:* Returns the user directly to the Dashboard (UC04). |
+| **Target KPI** | • Audit Frequency: Average number of detail-view visits per active plan.<br>• Plan Retention: Tracks if viewing details correlates with higher plan completion rates. |
+
