@@ -102,6 +102,7 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 ---
 
 ## UC04: View Plan Details
+UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=114-208&t=tD2byM8ns4uPR2lm-0
 
 | Section | Details |
 | :--- | :--- |
