@@ -10,9 +10,9 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 | **Description** | Single Sign-On (SSO) flow allowing an athlete to securely authenticate and generate a Planthor user profile via Facebook. |
 | **Precondition** | • The user has installed the Planthor mobile application. <br> • The user is currently unauthenticated. <br> • The user possesses a valid, active Facebook account. |
 | **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** Third-Party OAuth Provider (Facebook) |
-| **Ordinary Sequence** | **1. User** - Navigates to Planthor Login/Sign-Up screen.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Displays "Continue with Facebook" button.<br>**2. User** - Taps "Continue with Facebook".<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Redirects to Facebook OAuth consent screen.<br>**3. User** - Selects Facebook account & authorizes Planthor.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Facebook** - Returns an authorization token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Validates the token and checks if email is registered.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Provisions Profile, issues a JWT, and logs user in.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Redirects user to the "Connect to Strava" onboarding screen. |
+| **Ordinary Sequence** | **1. User** - Navigates to Planthor Login/Sign-Up screen.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Displays "Continue with Facebook" button.<br>**2. User** - Taps "Continue with Facebook".<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Redirects to Facebook OAuth consent screen.<br>**3. User** - Selects Facebook account & authorizes Planthor.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Facebook** - Returns an authorization token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Validates the token and checks if email is registered.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Provisions Profile, issues a JWT, and logs user in.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Redirects user to the Home page. |
 | **Postcondition** | The system maps the account to the social identity, generates a session token, and redirects the user to the next appropriate screen. |
-| **Exceptions** | **Step 3 (EF1):** User Denies Authorization on Facebook screen -> cancel login.<br>**General (EF2):** No Internet Connection -> show warning toast "No connection".<br>**General (EF3):** External provider API Timeout -> show error banner. |
+| **Exceptions** | **Step 3 (EF1):** User Denies Authorization on Facebook screen -> cancel login.<br>**General (EF2):** No Internet Connection -> show warning toast: "No internet connection. Please try again."<br>**General (EF3):** External provider API Timeout -> show error toast: "Authentication timed out. Please try again later." |
 | **Alternate Flows** | **Step 3.2 (AF1):** Returning User Log-In - System recognizes the email/Provider ID. It skips step 3.3 (profile generation), issues a new JWT, and logs the user in directly to the User's Dashboard. |
 | **Business Rules** | • System explicitly pulls Name and Profile Picture for instant personalization. |
 | **Target KPI** | • >85% Sign-Up Conversion Rate.<br>• >70% Adoption Rate. |
@@ -102,7 +102,6 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 ---
 
 ## UC04: View Plan Details
-UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=114-208&t=tD2byM8ns4uPR2lm-0
 
 | Section | Details |
 | :--- | :--- |
