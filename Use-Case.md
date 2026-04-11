@@ -12,7 +12,7 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 | **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** Third-Party OAuth Provider (Facebook) |
 | **Ordinary Sequence** | **1. User** - Navigates to Planthor Login/Sign-Up screen.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Displays "Continue with Facebook" button.<br>**2. User** - Taps "Continue with Facebook".<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Redirects to Facebook OAuth consent screen.<br>**3. User** - Selects Facebook account & authorizes Planthor.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Facebook** - Returns an authorization token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Validates the token and checks if email is registered.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Provisions Profile, issues a JWT, and logs user in.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Redirects user to the Home page. |
 | **Postcondition** | The system maps the account to the social identity, generates a session token, and redirects the user to the next appropriate screen. |
-| **Exceptions** | **Step 3 (EF1):** User Denies Authorization on Facebook screen -> cancel login.<br>**General (EF2):** No Internet Connection -> show warning toast: "No internet connection. Please try again."<br>**General (EF3):** External provider API Timeout -> show error toast: "Authentication timed out. Please try again later." |
+| **Exceptions** | **Step 3 (EF1):** User Denies Authorization on Facebook screen -> cancel login.<br>**General (EF2):** No Internet Connection -> show warning toast: "No connection".<br>**General (EF3):** External provider API Timeout -> show error toast: "Authentication timed out. Please try again later." |
 | **Alternate Flows** | **Step 3.2 (AF1):** Returning User Log-In - System recognizes the email/Provider ID. It skips step 3.3 (profile generation), issues a new JWT, and logs the user in directly to the User's Dashboard. |
 | **Business Rules** | • System explicitly pulls Name and Profile Picture for instant personalization. |
 | **Target KPI** | • >85% Sign-Up Conversion Rate.<br>• >70% Adoption Rate. |
@@ -39,6 +39,24 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 
 ---
 
+## UC03: Strava Connection Prompt
+
+| Section | Details |
+| :--- | :--- |
+| **UC03** | **Strava Connection Prompt** |
+| **Dependencies** | • *Epic01* Authentication <br> • *Objective* Conversion & Data Enrichment |
+| **Description** | Persistent Strava connection indicator and explicit OAuth integration flow for users who skipped the initial onboarding modal. |
+| **Precondition** | • The user is logged into Planthor via Facebook.<br>• The user has *not* connected their Strava account.<br>• The user is viewing the Plan dashboard. |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
+| **Ordinary Sequence** | **1. User** - Views Plan dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Detects no active Strava OAuth token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Displays a persistent "Not connected" indicator banner/button at the top of the Plan dashboard.<br>**2. User** - Taps the "Not connected" indicator.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Halts any background polling, initiates Strava OAuth flow, and redirects the user to the Strava authorization screen.<br>**3. User** - Explicitly grants Planthor permission to access their Strava data.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Strava** - Redirects user back to Planthor with authorization code.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Exhanges code for access/refresh token and seamlessly links it to the profile.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Returns user to the native Plan dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Removes "Not connected" indicator. |
+| **Postcondition** | User's Strava account is connected and the "Not connected" indicator is removed from the Plan dashboard. |
+| **Exceptions** | **Step 3.2 (EF1):** Token Exchange Failure / API Timeout -> User is returned to Plan dashboard. Warning toast appears: "Failed to connect to Strava. Please try again later." Indicator remains visible for future retry. |
+| **Alternate Flows** | **Step 3 (AF1):** User Cancels Authorization - Taps "Cancel" on Strava auth screen. User receives System redirect back to Planthor Plan dashboard. Toast notification: "Strava connection cancelled." Indicator remains visible. |
+| **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
+| **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
+
+---
+
 # Epic02 - Plan dashboard
 
 ## UC01: View Active Plans
@@ -55,7 +73,7 @@ UI : https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=0-1&t=
 | **Exceptions** | **General (EF1):** Network failure during fetch -> System displays a toast: "Failed to update data - Please try again". Plan dashboard continues to show cached data with an offline indicator. |
 | **Alternate Flows** | **Alternate (AF1):** Empty State -> If the user has zero active plans, the system displays a "No active plans yet" placeholder/illustration. |
 | **Business Rules** | • **BR1 (Ghost Aggregate Enforcement):** Plan progress is NEVER stored as a static column. The system dynamically sums matching activities occurring within the Plan's `StartDate` and `EndDate`.<br>• **BR2 (Over-Achievement Logic):** Progress calculation natively allows >100% completion (e.g., 120% / 12 out of 10 walks) without breaking UI limits or capping the aggregate sum.<br>• **BR3 (Progress Ring Color Code):** The ring and icon are Blue while in-progress (<100%) and instantly transition to Green upon reaching/surpassing the 100% threshold. |
-| **UI Components & Rules** | • **Not connected Badge**: Pill indicator. *Rule:* Displays "Not connected" ONLY if the user hasn't successfully linked an external sync source (like Strava).<br>• **Refresh Icon**: Action icon. *Rule:* Displays ONLY if the user HAS successfully connected a sync source (like Strava); tapping triggers a manual background sync of activities.<br>• **Plan Card**: Container for a single plan. *Rule:* Scrollable vertically. Ordered first by In-progress plans (closest End Date), then followed by Completed plans (closest End Date).<br>• **Sport Progress Ring**: Circular indicator around the sport icon on Active Plans and All Plans pages. *Rule:* The stroke arc dynamically fills based on the % progress of that specific plan. It becomes a full Green ring if >= 100%.<br>• **Metric Display (Value / Target)**: "40 / 100 km" format. *Rule:* The numerator is the exact Ghost Aggregate calculation; unit label dynamically maps to the target.<br>• **Percentage Achieved Text**: Text string displaying the percentage. *Rule:* Displays Blue text for <100%, Green text for >= 100%.<br>• **Completion State Icons**: Contextual visual flair. *Rule:* Displays a green 'checkmark' upon hitting exactly 100%, and a green 'celebration/party popper' icon if the user over-achieves (>100%).<br>• **Details Button**: Secondary CTA on each card. *Rule:* Navigates to a detailed analytical breakdown of that specific plan's underlying activities (UC04).<br>• **View All Plans Link**: Inline text link at the list bottom. *Rule:* Navigates the user to their historical / paginated plans archive view.<br>• **Create Plan FAB (+)**: Persistent Floating Action Button. *Rule:* Primary core CTA mapped directly to trigger UC02 (Create a Plan). |
+| **UI Components & Rules** | • **Not connected Badge**: Pill indicator. *Rule:* Displays "Not connected" ONLY if the user hasn't successfully linked an external sync source (like Strava); tapping triggers the interaction sequence defined in **EP01 - UC03**.<br>• **Refresh Icon**: Action icon. *Rule:* Displays ONLY if the user HAS successfully connected a sync source (like Strava); tapping triggers a manual background sync of activities.<br>• **Plan Card**: Container for a single plan. *Rule:* Scrollable vertically. Ordered first by In-progress plans (closest End Date), then followed by Completed plans (closest End Date).<br>• **Sport Progress Ring**: Circular indicator around the sport icon on Active Plans and All Plans pages. *Rule:* The stroke arc dynamically fills based on the % progress of that specific plan. It becomes a full Green ring if >= 100%.<br>• **Metric Display (Value / Target)**: "40 / 100 km" format. *Rule:* The numerator is the exact Ghost Aggregate calculation; unit label dynamically maps to the target.<br>• **Percentage Achieved Text**: Text string displaying the percentage. *Rule:* Displays Blue text for <100%, Green text for >= 100%.<br>• **Completion State Icons**: Contextual visual flair. *Rule:* Displays a green 'checkmark' upon hitting exactly 100%, and a green 'celebration/party popper' icon if the user over-achieves (>100%).<br>• **Details Button**: Secondary CTA on each card. *Rule:* Navigates to a detailed analytical breakdown of that specific plan's underlying activities (UC03).<br>• **View All Plans Link**: Inline text link at the list bottom. *Rule:* Navigates the user to their historical / paginated plans archive view.<br>• **Create Plan FAB (+)**: Persistent Floating Action Button. *Rule:* Primary core CTA mapped directly to trigger UC02 (Create a Plan). |
 | **Target KPI** | • >80% DAU/MAU engage heavily with this specific screen.<br>• High CTR (Click-Through Rate) on the interior 'Details' CTA. |
 
 
@@ -82,30 +100,11 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 
 ---
 
-## UC03: Strava Connection Prompt
+## UC03: View Plan Details
 
 | Section | Details |
 | :--- | :--- |
-| **UC03** | **Strava Connection Prompt** |
-| **Dependencies** | • *Epic02* Plan dashboard <br> • *Objective* Conversion & Data Enrichment |
-| **Description** | Persistent Strava connection indicator and explicit OAuth integration flow for users who skipped the initial onboarding modal. |
-| **Precondition** | • The user is logged into Planthor via Facebook.<br>• The user has *not* connected their Strava account.<br>• The user is viewing the Plan dashboard. |
-| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
-| **Ordinary Sequence** | **1. User** - Views Plan dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Detects no active Strava OAuth token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Displays a persistent "Not connected" indicator banner/button at the top of the Plan dashboard.<br>**2. User** - Taps the "Not connected" indicator.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Halts any background polling, initiates Strava OAuth flow, and redirects the user to the Strava authorization screen.<br>**3. User** - Explicitly grants Planthor permission to access their Strava data.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 External provider - Strava** - Redirects user back to Planthor with authorization code.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.2 System** - Exhanges code for access/refresh token and seamlessly links it to the profile.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.3 System** - Returns user to the native Plan dashboard UI.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.4 System** - Removes "Not connected" indicator. |
-| **Postcondition** | User's Strava account is connected and the "Not connected" indicator is removed from the Plan dashboard. |
-| **Exceptions** | **Step 3.2 (EF1):** Token Exchange Failure / API Timeout -> User is returned to Plan dashboard. Warning toast appears: "Failed to connect to Strava. Please try again later." Indicator remains visible for future retry. |
-| **Alternate Flows** | **Step 3 (AF1):** User Cancels Authorization - Taps "Cancel" on Strava auth screen. User receives System redirect back to Planthor Plan dashboard. Toast notification: "Strava connection cancelled." Indicator remains visible. |
-| **Business Rules** | • System must enable automatic syncing of completed runs to directly power dashboard analytics and visualizations. |
-| **Target KPI** | • Tracks the % of users who skipped the initial modal but seamlessly connect via this indicator within 7 days.<br>• Tap-Through Rate (TTR): Number of indicator taps vs. total dashboard views by unconnected users. |
-
-
----
-
-## UC04: View Plan Details
-
-| Section | Details |
-| :--- | :--- |
-| **UC04** | **View Plan Details** |
+| **UC03** | **View Plan Details** |
 | **Dependencies** | • *Epic02* Plan dashboard <br> • *Objective* Growth & Performance Analysis |
 | **Description** | A drill-down view for a specific plan providing a chronological breakdown of every individual activity contributing to the total progress. It enables athletes to audit their performance logs and manage the plan's metadata. |
 | **Precondition** | • The user is authenticated.<br>• The user has at least one active plan.<br>• The user has tapped the "Details" CTA on a plan card (UC01). |
