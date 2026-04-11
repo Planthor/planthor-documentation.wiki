@@ -2,31 +2,31 @@
 mindmap
 ((Planthor))
 
-  EP01-Authentication
-    Log-in by Facebook 
-    Logout
+  EP01: Authentication
+    UC01: Log-in by Facebook 
+    UC02: Logout
+    UC03: Strava Connection Prompt
 
-  EP02 - Plan's Dashboard
-    Create / Edit running plan
-    Delete plan
-    View user's plans list
-     View Plan
-      Plan info / progress
-      View complete a Sport activity
-      Manual sync Sport activity
-
-
-  EP03- Social Feed
-    (Search friend by name)
-    Follow friends
-    View friends wall
-    View friends’ activities on Feed
-    (Like - Kudos)
-    Auto Share plan progress to feed when sport session complete
+  EP02: Plan's Dashboard
+    UC01: View Active Plans
+    UC02: Create a Plan
+    UC03: View Plan Details
+    UC04: Delete plan
+    UC05: Edit plan
+    UC06: View all plans
+    UC07: Update activity to plan
+  EP03: Home - Social Feed
+    UC01: View activities on Feed
+    UC02: Search friend by name
+    UC03:Follow friends
+    UC04:View friends profile/wall
+    UC05:Like - Kudos
 
   EP04- Setting
-    (Link to Strava)
-    Delete account
+    UC01: Link to Strava
+    UC02: Messuare system
+    UC03: Delete account
+
 ```
 # Roadmap
  Product Roadmap: Planthor
