@@ -11,9 +11,9 @@ mindmap
     UC01: View Active Plans
     UC02: Create a Plan
     UC03: View Plan Details
-    UC04: Delete plan
+    UC04: View all plans
     UC05: Edit plan
-    UC06: View all plans
+    UC06: Delete plan
     UC07: Update activity to plan
   EP03: Home - Social Feed
     UC01: View activities on Feed
