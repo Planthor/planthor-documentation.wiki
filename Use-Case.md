@@ -173,3 +173,62 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 | **Business Rules** | • **BR1 (Strict Delete Access):** ONLY Active plans can be deleted. Plans that reach 100% completion or pass their End Date are permanently locked and cannot be deleted.<br>• **BR2 (Permanence):** Plan deletion is irreversible. Once confirmed, the metadata is purged from the Planthor database.<br>• **BR3 (External Data Integrity):** Deleting a plan does NOT delete or modify individual activity records imported from Strava or other providers.<br>• **BR4 (UI Preview):** The delete confirmation pop-up must explicitly show the plan's current progress to ensure the user is aware of exactly what they are removing. |
 | **UI Components & Rules** | • **Confirmation Pop-up**: Modal overlay with a dim background.<br>• **Delete Icon**: Red trash can icon within a circular background at the top of the modal.<br>• **Plan Preview Card**: Small card inside the modal showing Plan Name, Sport Type, Date Range, Metric (e.g., 40/100 KM), and Percentage.<br>• **Delete Plan Button**: High-emphasis Red CTA at the bottom of the modal.<br>• **Cancel Button**: Subtle outline or ghost button for dismissal. |
 | **Target KPI** | • Accidental Deletion Rate: % of users who trigger the pop-up but choose "Cancel" (indicates the confirmation step is effective).<br>• Cleanup Rate: Number of deleted plans vs. total plans created (usage metric for data hygiene). |
+
+---
+
+# Epic04 - Settings
+
+## UC01: View Settings Page
+
+| Section | Details |
+| :--- | :--- |
+| **UC01** | **View Settings Page** |
+| **Dependencies** | • *Epic04* Settings <br> • *Objective* User Account & App Configuration Management |
+| **Description** | A centralized static dashboard allowing an authenticated user to view their profile overview and access various app configurations. The screen operates strictly on a cache-first basis to ensure instant load times without background network polling. |
+| **Precondition** | • The user is currently authenticated.<br>• The user's profile and configuration data exists in local device storage. |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Taps the "Settings" icon on the bottom navigation bar OR taps the Profile Avatar in the top-right corner of the global header.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Instantly retrieves the user's Profile Data (Name, Join Date, Avatar), App Connection state (Strava), and Units preference from Local Cache.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.2 System** - Renders the Settings UI seamlessly without any network loading indicators. |
+| **Postcondition** | The user successfully views their current app configurations and profile summary. |
+| **Exceptions** | **General (EF1):** Cache Corruption -> System fails to read local data. System gracefully falls back to a default state and triggers a forced network fetch to repair the cache. |
+| **Alternate Flows** | None |
+| **Business Rules** | • **BR1 (Strict Cache-Only):** The page strictly reads from local device storage upon viewing. It does NOT initiate any background API calls to refresh data. Data syncing to the server only occurs when the user explicitly triggers an action (e.g., toggles a setting).<br>• **BR2 (Read-Only Profile):** The Profile section (Avatar, Name) is currently read-only on this screen and has no interactive edit functionality. |
+| **UI Components & Rules** | • **Profile Header**: Displays circular Avatar, First Name, and "Joined [Month] [Year]". Not clickable.<br>• **Preferences Card**: Contains "Connect to apps" (navigates to integrations) and "Units" (displays current selection, e.g., Kilometers/Miles).<br>• **Community Card**: Contains non-functional/external links to Social Media (Facebook, Instagram, X).<br>• **Action Buttons**: Distinct red text row for "Delete Account" and a primary blue button for "Sign out" at the bottom. |
+| **Target KPI** | • 100% Cache hit rate causing 0ms network latency upon page load. |
+
+---
+
+## UC02: Connect to Apps (Strava)
+
+| Section | Details |
+| :--- | :--- |
+| **UC02** | **Connect to Apps (Strava)** |
+| **Dependencies** | • *Epic04* Settings <br> • *Objective* Data Integration |
+| **Description** | Initiates the OAuth connection flow from the Settings page to link a user's Strava account to Planthor for automatic activity syncing. |
+| **Precondition** | • The user is authenticated.<br>• The user has navigated to the "Connect to apps" screen.<br>• Strava is currently not connected. |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System<br>**Tertiary:** External Provider (Strava) |
+| **Ordinary Sequence** | **1. User** - Taps the blue "CONNECT" button on the Strava card.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Initiates the Strava OAuth flow and redirects the user to the external Strava authorization screen.<br>**2. User** - Explicitly grants Planthor permission to access their Strava data.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 External provider - Strava** - Redirects user back to Planthor with an authorization code.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.2 System** - Exchanges the code for an access token and links it to the user's profile.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.3 System** - Refreshes the UI: The button changes to a gray "DISCONNECT", the text "• CONNECTED" appears in green, and a green checkmark icon is displayed. |
+| **Postcondition** | User's Strava account is linked. New activities from Strava will automatically sync to Planthor. |
+| **Exceptions** | **Step 2 (EF1):** User Cancels Authorization on Strava screen -> User is redirected back to the "Connect to apps" screen. UI remains in the unconnected state. |
+| **Alternate Flows** | None. |
+| **Business Rules** | • **BR1 (OAuth Dependency):** The connection logic identically follows the OAuth handshake defined in Epic01-UC03. |
+| **UI Components & Rules** | • **Strava Card (Unconnected)**: Displays Strava logo, title, description, and a primary blue "CONNECT" button. |
+| **Target KPI** | • High completion rate for users who tap "CONNECT". |
+
+---
+
+## UC03: Disconnect App (Strava)
+
+| Section | Details |
+| :--- | :--- |
+| **UC03** | **Disconnect App (Strava)** |
+| **Dependencies** | • *Epic04* Settings <br> • *Objective* Data Control |
+| **Description** | Allows the user to revoke Planthor's access to their Strava account, stopping future automatic activity syncing. |
+| **Precondition** | • The user is authenticated.<br>• The user is on the "Connect to apps" screen.<br>• Strava is currently connected (UI shows "DISCONNECT" button). |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Taps the gray "DISCONNECT" button on the Strava card.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Overlays a Confirmation Pop-up: "Are you sure you want to disconnect Strava? Your past activities won't be deleted, but new ones won't sync automatically."<br>**2. User** - Taps the "Yes, Disconnect" confirmation button.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Sends a request to the backend to revoke/delete the Strava OAuth token.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.2 System** - Refreshes the UI: The card reverts to the unconnected state (Blue "CONNECT" button, removing the green "CONNECTED" text and checkmark). |
+| **Postcondition** | Strava token is revoked. Future activities will no longer sync. |
+| **Exceptions** | **Step 1.1 (EF1):** User Taps "Cancel" on Pop-up -> Modal closes, Strava remains connected. |
+| **Alternate Flows** | None. |
+| **Business Rules** | • **BR1 (Data Integrity):** Disconnecting an app does NOT delete or alter any past activities that have already been synced to the Planthor database. It solely halts future ingestion.<br>• **BR2 (Confirmation Requirement):** A destructive action like unlinking a primary data source MUST require explicit confirmation via a modal to prevent accidental disruption of service. |
+| **UI Components & Rules** | • **Strava Card (Connected)**: Displays Strava logo, "• CONNECTED" green indicator, green checkmark, and a gray secondary "DISCONNECT" button.<br>• **Confirmation Modal**: Contains warning text, a "Cancel" button, and a destructive "Yes, Disconnect" button. |
+| **Target KPI** | • Low accidental disconnection rate (measured by users who tap Disconnect but then tap Cancel on the modal). |
