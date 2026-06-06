@@ -232,3 +232,21 @@ UI:https://www.figma.com/design/yqTi4zKDeLGvZXZiepxFAB/Planthor?node-id=49-1260&
 | **Business Rules** | • **BR1 (Data Integrity):** Disconnecting an app does NOT delete or alter any past activities that have already been synced to the Planthor database. It solely halts future ingestion.<br>• **BR2 (Confirmation Requirement):** A destructive action like unlinking a primary data source MUST require explicit confirmation via a modal to prevent accidental disruption of service. |
 | **UI Components & Rules** | • **Strava Card (Connected)**: Displays Strava logo, "• CONNECTED" green indicator, green checkmark, and a gray secondary "DISCONNECT" button.<br>• **Confirmation Modal**: Contains warning text, a "Cancel" button, and a destructive "Yes, Disconnect" button. |
 | **Target KPI** | • Low accidental disconnection rate (measured by users who tap Disconnect but then tap Cancel on the modal). |
+---
+
+## UC04: Configure Distance Unit
+
+| Section | Details |
+| :--- | :--- |
+| **UC04** | **Configure Distance Unit** |
+| **Dependencies** | • *Epic04* Settings <br> • *Objective* Personalization & Localization |
+| **Description** | Allows the user to select their preferred system of measurement (Kilometers or Miles) for distance tracking across the entire application. |
+| **Precondition** | • The user is authenticated.<br>• The user has navigated to the "Units" screen from the main Settings dashboard. |
+| **Actors** | **Primary:** End User (Athlete)<br>**Secondary:** Planthor System |
+| **Ordinary Sequence** | **1. User** - Views the "Units" screen.<br>&nbsp;&nbsp;&nbsp;&nbsp;**1.1 System** - Displays two options: "Kilometers" and "Miles", visually indicating the current active preference.<br>**2. User** - Taps the currently unselected unit (e.g., changes from Miles to Kilometers).<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.1 System** - Instantly updates the UI to show the checkmark on the newly selected unit.<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.2 System** - Saves the new preference to the Local Cache immediately (Optimistic UI).<br>&nbsp;&nbsp;&nbsp;&nbsp;**2.3 System** - Dispatches an asynchronous background request to update the preference on the backend database.<br>**3. User** - Taps the Back arrow (`< Planthor`) in the header.<br>&nbsp;&nbsp;&nbsp;&nbsp;**3.1 System** - Returns the user to the main Settings dashboard. |
+| **Postcondition** | The global unit preference is updated. All existing and future plan metrics across the app will dynamically reflect the newly selected measurement system. |
+| **Exceptions** | **Step 2.3 (EF1):** Network failure during background sync -> System retains the local cache change to avoid disrupting the UX, and queues the backend update to retry automatically when the connection is restored. |
+| **Alternate Flows** | None. |
+| **Business Rules** | • **BR1 (Auto-Save/No CTA):** The selection is saved the moment the user taps an option. There is no explicit "Save" button on this screen (Frictionless UX).<br>• **BR2 (Global Conversion):** Changing the "Default distance unit" applies globally. The system must automatically convert the display values of all existing Active and Past plans on the Dashboard (e.g., a 100 km plan will seamlessly display as ~62.1 miles if the user switches to Miles).<br>• **BR3 (Mutually Exclusive):** Only one unit system can be active at a time. |
+| **UI Components & Rules** | • **Global Header**: Contains back navigation icon (`<-`), "Planthor" title, notification bell, and user avatar.<br>• **Screen Title**: Large blue text "Units" at the top.<br>• **Unit Option Card**: A tappable container for each unit.<br>• **Card Content**: Primary text ("Kilometers" or "Miles") and secondary subtext ("Default distance unit").<br>• **Selection Indicator (Radio)**: <br>&nbsp;&nbsp;&nbsp;&nbsp;- *Selected State:* A filled blue circle with a white checkmark.<br>&nbsp;&nbsp;&nbsp;&nbsp;- *Unselected State:* An empty gray circular outline. |
+| **Target KPI** | • Unit Toggle Rate: Frequency of changes. (Should theoretically be very low, as users typically set it once during onboarding and forget it). |
