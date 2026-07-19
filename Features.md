@@ -1,3 +1,5 @@
+# Features
+
 ```mermaid
 mindmap
 ((Planthor))
@@ -28,8 +30,10 @@ mindmap
     UC03: Delete account
 
 ```
-# Roadmap
- Product Roadmap: Planthor
+
+## Roadmap
+
+Product Roadmap: Planthor
 
 **Prepared by:** Product Manager
 **Team Capacity:** 1 Frontend Engineer (FE), 1 Backend Engineer (BE), 1 DevOps Engineer, 1 Product Owner (PO).
@@ -52,9 +56,10 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
 **Objective:** Deliver the foundational single-player experience. Users must be able to securely authenticate, connect their tracking source (Strava), and visually manage their running plans.
 
 **Key Features:**
+
 - **Authentication (EP01):** Log-in by Facebook, Logout.
 - **Settings & Data Integration (EP04):** Link to Strava (OAuth), Delete account (Compliance).
-- **User's Dashboard (EP02):** 
+- **User's Dashboard (EP02):**
   - Create / Edit running plan.
   - Delete plan.
   - View user's plans list.
@@ -62,27 +67,36 @@ To maximize our lean team setup and reduce time-to-market, we apply the MoSCoW f
   - View complete a Sport activity.
   - Manual sync Sport activity (Lean initial approach to data ingestion).
 
-
  **Phase 2: Social Discovery & Networking Foundations**
 
 **Objective:** Transition from a single-player utility to a multiplayer community. Users can connect with others and view individual activity by directly visiting a friend's personal wall.
 
 **Key Features:**
-- **Social Network Core (EP03):** 
+
+- **Social Network Core (EP03):**
   - Search friend by name.
   - Follow friends.
   - View friends wall.
-
 
  **Phase 3: The Social Feed, Deep Engagement & Viral Loops**
 
 **Objective:** Stimulate DAU through an aggregated Social Feed, frictionless social validation (Kudos), and automated sharing mechanics.
 
 **Key Features:**
-- **Social Feed & Engagement (EP03):** 
+
+- **Social Feed & Engagement (EP03):**
   - View friends' activities on Feed (Aggregated timeline).
   - Like - Kudos.
   - Auto Share plan progress to feed when sport session complete.
 
+## Legal consideration
 
+To avoid unnecesary legal actions, try to avoid these hot topics:
 
+- (Strava) *No Community Leaderboards*: The preamble strictly forbids applications that "compete with or replicate Strava functionality." Strava aggressively enforces this against third-party community leaderboards, virtual races, or social activity feeds. Planthor's achievements must remain focused on personal milestones rather than comparing users against one another.
+- (Strava) *The "Siloed Data" Rule*: The agreement explicitly states: "Strava Data provided by a specific user can only be displayed or disclosed in your Developer Application to that user.". If Planthor eventually includes any social sharing or group features, you cannot display raw Strava stats (like a specific run's distance, pace, or map) to anyone other than the athlete who recorded it.
+- (Strava) *Data Deletion Requirements (Section 4.4)*: The agreement mandates that if a user revokes Planthor's access, or if you terminate the project, your backend must promptly and permanently delete all their Strava Data from your system.
+
+References:
+
+- [Strava API Agreement](https://www.strava.com/legal/api)
