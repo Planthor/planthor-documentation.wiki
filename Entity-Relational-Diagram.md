@@ -49,7 +49,7 @@ erDiagram
 
   SPORTPLAN {
     string unit "Default kilometer"
-    list sportType "Default ALL, Use Strava Sport Types semi-colon separator"
+    list sportType "Only 'ALL' allowed for default, otherwise specific Planthor sport types like RUN, WALK, HIKE, RIDE, SWIM"
   }
 
   ACTIVITYLOG {

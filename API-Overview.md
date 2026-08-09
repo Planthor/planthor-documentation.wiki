@@ -25,7 +25,8 @@ Authorization: Bearer <token>
 | --- | --- |
 | Members | `GET /v1/members`, `GET /v1/members/{id}`, `PUT /v1/members/{id}` |
 | Member creation | `POST /v1/members` |
-| Personal plans | `GET`, `POST`, and `PATCH /v1/members/{identifier}/personalplans`; `GET` and `PUT /v1/members/{identifier}/personalplans/{planId}`; `POST /v1/members/{identifier}/personalplans/{planId}:cancel`; `POST /v1/members/{identifier}/personalplans/{planId}:activate` |
+| Personal plans | `GET`, `POST`, and `PATCH /v1/members/{identifier}/personal-plans`; `GET` and `PUT /v1/members/{identifier}/personal-plans/{planId}`; `POST /v1/members/{identifier}/personal-plans/{planId}:cancel`; `POST /v1/members/{identifier}/personal-plans/{planId}:activate` |
+| Sport types | `GET /v1/sport-types` |
 | External connections | `GET /v1/members/{identifier}/externalconnections`, `GET /v1/members/{identifier}/externalconnections/{id}` |
 | Activity logs | `GET`, `POST`, and `PATCH /v1/plans/{planId}/activitylogs`; `GET`, `PUT`, and `DELETE /v1/plans/{planId}/activitylogs/{logId}` |
 
