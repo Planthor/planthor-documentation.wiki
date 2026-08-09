@@ -414,7 +414,28 @@ public class SyncStravaActivitiesCommandHandler(
 }
 ```
 
-### 6.3 Webhook → Background Job (Quartz)
+### 6.3 Activity Matching Logic (Strava → Planthor)
+
+**Core rule**: One Strava Activity can fulfill **multiple** Personal Plans. The system must map Strava's `sport_type` to a canonical Planthor type, and match both the timeframe and sport type (or "ALL").
+
+```mermaid
+flowchart TD
+    SA["Strava Activity\nsport_type: TrailRun\nstart_date_local: 2026-08-01\ndistance: 10km"] --> MAP["IProviderSportTypeMapper\nTrailRun → Run"]
+    MAP --> FIND["Find all active Personal Plans\n(Date/Time period matches activity)"]
+    
+    FIND --> P1["Plan: August Marathon\nPeriod: Aug 1 - Aug 31\nsportTypes: Run\n✅ Match"]
+    FIND --> P2["Plan: Stay Active\nPeriod: Jan 1 - Dec 31\nsportTypes: ALL\n✅ Match"]
+    FIND --> P3["Plan: July Cycle\nPeriod: Jul 1 - Jul 31\nsportTypes: Ride\n❌ No Match (Type & Period)"]
+    
+    P1 --> AL1["ActivityLog #1\nplanId: August Marathon\nvalue: 10km"]
+    P2 --> AL2["ActivityLog #2\nplanId: Stay Active\nvalue: 10km"]
+    
+    style P3 fill:#ff6b6b,color:#fff
+    style AL1 fill:#4CAF50,color:#fff
+    style AL2 fill:#4CAF50,color:#fff
+```
+
+### 6.4 Webhook → Background Job (Quartz)
 
 For the webhook path, the controller should **not** do synchronous work. Enqueue a Quartz job:
 
@@ -614,6 +635,37 @@ Use Keycloak to broker Strava OAuth (like you do with Facebook), then extract to
 | | Keycloak's Admin API for token retrieval is fragile |
 
 **Verdict**: ❌ Not recommended. Strava's connection is for **data sync**, not **identity**. Mixing identity brokering with API data access creates coupling that will hurt you. Your current separation of `ExternalConnectionType.Identity` vs `ExternalConnectionType.ActivitiesSync` is exactly the right distinction — honor it.
+
+### 9.4 Future-Proofing: Multi-Provider Strategy
+
+The hybrid domain/adapter mapping design naturally extends to Garmin, Apple Health, Samsung Health. Each new provider equals a new adapter + new mapper implementation. **Zero domain changes required.**
+
+```mermaid
+graph TD
+    subgraph "Domain Layer"
+        PST["PlanthorSportType\n(SmartEnum)"]
+    end
+    
+    subgraph "Application Layer"
+        IPSM["IProviderSportTypeMapper"]
+    end
+    
+    subgraph "Adapter Layer"
+        SM["StravaSportTypeMapper"] -->|implements| IPSM
+        GM["GarminSportTypeMapper"] -->|implements| IPSM
+        AHM["AppleHealthSportTypeMapper"] -->|implements| IPSM
+        SHM["SamsungHealthSportTypeMapper"] -->|implements| IPSM
+    end
+    
+    IPSM -->|maps to| PST
+
+    style PST fill:#4CAF50,color:#fff
+    style IPSM fill:#2196F3,color:#fff
+    style SM fill:#FF9800,color:#fff
+    style GM fill:#FF9800,color:#fff
+    style AHM fill:#FF9800,color:#fff
+    style SHM fill:#FF9800,color:#fff
+```
 
 ---
 
