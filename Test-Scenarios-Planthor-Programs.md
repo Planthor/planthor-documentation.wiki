@@ -1,5 +1,11 @@
 # Full Test Suite: Planthor Programs (iOS Application)
 
+> **Status:** Active  
+> **Owner:** Planthor quality  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 This document contains the comprehensive test suite for **Epic 02 - Plan Dashboard**, focused strictly on the iOS Application. The suite is broken down into Test Scenarios (high-level functionality), Test Cases (specific conditions), and granular Test Execution Steps.
 
 ---

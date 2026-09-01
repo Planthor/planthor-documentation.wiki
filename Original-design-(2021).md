@@ -1,5 +1,11 @@
 # Introduction
 
+> **Status:** Archived  
+> **Owner:** Planthor product owner  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 ## Web App
 
 ### UI Kit

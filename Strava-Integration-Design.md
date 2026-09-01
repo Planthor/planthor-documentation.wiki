@@ -1,11 +1,17 @@
 # Strava Integration — Architectural Design
 
+> **Status:** Draft  
+> **Owner:** Planthor architecture  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 ## Executive Summary
 
-This document proposes a complete architecture for integrating Strava into planthor-backend, covering the OAuth flow, token management, webhook-driven activity sync, and how it all fits into your existing Clean Architecture + DDD structure.
+This document records the target architecture for integrating Strava into planthor-backend, covering the OAuth flow, token management, webhook-driven activity sync, and how it all fits into your existing Clean Architecture + DDD structure.
 
 > [!TIP]
-> Your existing foundation is **remarkably well-prepared**. The [ExternalConnection](file:///Users/trungpham/sourcecode/Planthor/planthor-backend/src/Domain/Members/ExternalConnection.cs), [ExternalProvider](file:///Users/trungpham/sourcecode/Planthor/planthor-backend/src/Domain/Members/ExternalProvider.cs), [ExternalConnectionType](file:///Users/trungpham/sourcecode/Planthor/planthor-backend/src/Domain/Members/ExternalConnectionType.cs), [IActivitySyncAdapter](file:///Users/trungpham/sourcecode/Planthor/planthor-backend/src/Adapters/Abstraction/IActivitySyncAdapter.cs), and the dedicated [Adapters.Strava](file:///Users/trungpham/sourcecode/Planthor/planthor-backend/src/Adapters/Strava) project with separate `strava_adapter_db` are exactly the right abstractions. The design below builds on these without breaking any existing patterns.
+> Your existing foundation is **remarkably well-prepared**. The `ExternalConnection`, `ExternalProvider`, `ExternalConnectionType`, `IActivitySyncAdapter`, and the dedicated `Adapters.Strava` project with separate `strava_adapter_db` are exactly the right abstractions. The design below builds on these without breaking any existing patterns.
 
 ---
 
@@ -24,11 +30,11 @@ This document proposes a complete architecture for integrating Strava into plant
 | Domain | `PersonalPlan.LinkUserAdapter` flag | ✅ Complete |
 | Domain | `ExternalConnectionEstablishedEvent` / `RevokedEvent` | ✅ Complete |
 | Adapter | `IActivitySyncAdapter` / `AdapterActivityDto` abstraction | ✅ Complete |
-| Adapter | `StravaActivitySyncAdapter` (stub) | 🔸 Placeholder |
-| Adapter | `StravaApiClient` (stub) | 🔸 Placeholder |
-| Adapter | `StravaTokenDocument` / `StravaAdapterDatabase` (stub) | 🔸 Placeholder |
-| Adapter | `StravaController` with webhook + manual sync endpoints (stub) | 🔸 Placeholder |
-| Adapter | `StravaWebhookPayload` / `StravaVerifyRequest` (stub) | 🔸 Placeholder |
+| Adapter | `StravaActivitySyncAdapter` (stub) | ✅ Implemented |
+| Adapter | `StravaApiClient` (stub) | ✅ Implemented |
+| Adapter | `StravaTokenDocument` / `StravaAdapterDatabase` (stub) | ✅ Implemented |
+| Adapter | `StravaController` with webhook + manual sync endpoints (stub) | ✅ Implemented |
+| Adapter | `StravaWebhookPayload` / `StravaVerifyRequest` (stub) | ✅ Implemented |
 
 ### What Needs to Be Built
 

@@ -1,5 +1,11 @@
 # The Core Concept: The Triple Constraint
 
+> **Status:** Active  
+> **Owner:** Planthor product owner  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 The triangle represents the balance between three primary forces. The "Quality" of the project is sitting right in the center, dictated by how you handle the three corners:
 
 **Scope**: The features and functions you’re building (e.g., "It needs a calendar view and AI tagging").

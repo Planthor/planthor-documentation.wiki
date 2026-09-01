@@ -1,5 +1,11 @@
 # API overview
 
+> **Status:** Active  
+> **Owner:** Planthor backend maintainers  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 All v1 controller routes require a JWT bearer token, except the anonymous health
 endpoint:
 

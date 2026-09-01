@@ -1,5 +1,11 @@
 # Diagram
 
+> **Status:** Active  
+> **Owner:** Planthor maintainers  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 ```mermaid
 gitGraph
     commit

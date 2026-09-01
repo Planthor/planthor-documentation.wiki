@@ -1,5 +1,11 @@
 # Introduction
 
+> **Status:** Active  
+> **Owner:** Planthor architecture  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 This page describes the technology choices powering Planthor across all layers of the system — from the device in a user's hand to the pipelines that ship the product. Each decision is made to optimize for developer velocity, cross-platform reach, and long-term maintainability.
 
 ## Front-end

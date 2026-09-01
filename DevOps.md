@@ -1,5 +1,11 @@
 # DevOps
 
+> **Status:** Draft  
+> **Owner:** Planthor DevOps  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 ## Structure of ORG
 
 ``` mermaid
@@ -11,27 +17,27 @@ graph TD
     subgraph ORG_CONFIG ["ORG CONFIG"]
         direction LR
         config1[".github<br/><small>Issue templates, PR templates, CODEOWNERS</small><br/><b>Config</b>"]
-        config2["planthor-documentation<br/><small>Central wiki — architecture diagrams, ERD, PKCE</small><br/><b>Mermaid • Docs</b>"]
+        config2["planthor-documentation<br/><small>Canonical Wiki — requirements, architecture, and ADRs</small><br/><b>Mermaid • Docs</b>"]
     end
 
     %% Frontend Section
     subgraph FRONTEND ["FRONTEND"]
         direction LR
         fe1["PlanthorWebApp<br/><small>Browser app — goal dashboard, tribe views</small><br/><b>Svelte • TypeScript</b>"]
-        fe2["planthor-mobile<br/><small>Cross-platform mobile — Android + iOS</small><br/><b>Flutter • Dart</b>"]
+        fe2["planthor-ios-application<br/><small>Cross-platform mobile — Android + iOS</small><br/><b>Flutter • Dart</b>"]
     end
 
     %% Backend Section
     subgraph BACKEND ["BACKEND"]
-        be1["PlanthorWebApi<br/><small>Main resource server — Clean Arch + DDD + CQRS</small><br/><b>.NET 8 • C# • MongoDB</b>"]
+        be1["planthor-backend<br/><small>Main resource server — Clean Arch + DDD + CQRS</small><br/><b>.NET 10 • C# • MongoDB</b>"]
     end
 
     %% Platform Section
     subgraph PLATFORM ["PLATFORM"]
         direction LR
-        p1["planthor-identity-server-openiddict<br/><small>Custom IDP — replaces archived Keycloak server</small><br/><b>.NET 8 • C# • PostgreSQL</b>"]
+        p1["planthor-identity-server-openiddict<br/><small>Custom IDP — replaces archived Keycloak server</small><br/><b>.NET 10 • C# • PostgreSQL</b>"]
         p2["planthor-infra<br/><small>Terraform IaC, Kubernetes, Helm charts</small><br/><b>Terraform • HCL</b>"]
-        p3["planthor-local-dev<br/><small>Docker Compose for full local stack</small><br/><b>Docker • Shell</b>"]
+        p3["planthor_localdev<br/><small>Docker Compose for full local stack</small><br/><b>Docker • Shell</b>"]
     end
 
     %% Archived Section

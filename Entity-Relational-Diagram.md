@@ -1,5 +1,11 @@
 # Diagram
 
+> **Status:** Draft  
+> **Owner:** Planthor architecture  
+> **Last verified:** 2026-09-01  
+> **Canonical source:** GitHub Wiki (`master`)
+
+
 ```mermaid
 erDiagram
   MEMBER ||--|{ SIGNINIDENTITY : "can login by"
@@ -9,7 +15,7 @@ erDiagram
   PERSONALPLAN ||--|| PLAN : "is a"
   PLAN ||--o{ ACTIVITYLOG : "has multiple"
   PLAN ||--o| SPORTPLAN : "could be a"
-  ACTIVITYLOG ||--|| StraveActivityLog: link
+  ACTIVITYLOG ||--|| STRAVA_ACTIVITY_LOG: link
 
   MEMBER {
     string identifyName
@@ -55,7 +61,7 @@ erDiagram
   ACTIVITYLOG {
     int value
     id activityLogId PK
-    id StraveActivityLog
+    id STRAVA_ACTIVITY_LOG
     datetime completedDate "in UTC, default is Created Date"
     complex audit
   }
