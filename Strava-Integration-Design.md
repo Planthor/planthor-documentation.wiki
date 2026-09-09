@@ -2,9 +2,28 @@
 
 > **Status:** Draft  
 > **Owner:** Planthor architecture  
-> **Last verified:** 2026-09-01  
+> **Last verified:** 2026-09-10  
 > **Canonical source:** GitHub Wiki (`master`)
 
+
+## Accepted webhook verification decision
+
+[ADR 003](ADR-003-Cloudflare-Tunnel-Strava-Webhooks) adopts Cloudflare Tunnel to
+verify Strava webhook interaction with `planthor-backend`. Use a temporary tunnel
+for a local session or a named tunnel with a stable public hostname for repeated
+verification. Follow the
+[backend adapter guide](https://github.com/Planthor/planthor-backend/blob/main/src/Adapters/README.md)
+for the callback address, configuration, and verification steps.
+
+The backend webhook controller and its API tests were checked on 2026-09-10:
+subscription verification and event receipt are implemented. The older design and
+roadmap below remain draft context and are not a current implementation checklist.
+No live Strava verification is claimed by this documentation update.
+
+Observe acknowledgement and asynchronous processing separately. Instrumentation
+and metrics follow [ADR 004](ADR-004-OpenTelemetry-Prometheus), dashboards follow
+[ADR 005](ADR-005-Grafana-OSS), and capacity tests follow
+[ADR 006](ADR-006-k6-Performance-Testing).
 
 ## Executive Summary
 

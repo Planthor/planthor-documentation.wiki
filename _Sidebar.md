@@ -21,6 +21,10 @@
 - [ADR index](Architecture-Decision-Records)
 - [ADR 001 — BFF OAuth](ADR-001-BFF-OAuth)
 - [ADR 002 — Identity decoupling](ADR-002-Identity-Decoupling)
+- [ADR 003 — Cloudflare Tunnel](ADR-003-Cloudflare-Tunnel-Strava-Webhooks)
+- [ADR 004 — OpenTelemetry and Prometheus](ADR-004-OpenTelemetry-Prometheus)
+- [ADR 005 — Grafana OSS](ADR-005-Grafana-OSS)
+- [ADR 006 — k6 performance testing](ADR-006-k6-Performance-Testing)
 
 ## Project
 

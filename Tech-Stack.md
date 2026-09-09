@@ -2,7 +2,7 @@
 
 > **Status:** Active  
 > **Owner:** Planthor architecture  
-> **Last verified:** 2026-09-01  
+> **Last verified:** 2026-09-10  
 > **Canonical source:** GitHub Wiki (`master`)
 
 
@@ -35,3 +35,15 @@ All server-side workloads run on **ASP.NET Core 10**, targeting the latest LTS-a
 | Runtime     | .NET 10                                |
 | API style   | RESTful HTTP + OpenAPI 3.1 (Scalar UI) |
 | Web API     | Planthor Resource API                  |
+
+## Webhook verification, observability, and performance testing
+
+These choices were accepted on 2026-09-10. Implementation status was checked
+against `planthor-backend` API startup, package references, tests, and infrastructure.
+
+| Concern | Accepted technology and scope | Implementation status |
+| --- | --- | --- |
+| Strava webhook verification | [Cloudflare Tunnel](ADR-003-Cloudflare-Tunnel-Strava-Webhooks) exposes the local backend for real callbacks. | Webhook handlers exist; tunnel setup and live verification are environment tasks. |
+| Metrics and distributed trace instrumentation | [OpenTelemetry with Prometheus](ADR-004-OpenTelemetry-Prometheus); Prometheus stores metrics. | Instrumentation and export are pending; trace storage needs a separate decision. |
+| Telemetry visualization | [Grafana OSS](ADR-005-Grafana-OSS) queries Prometheus from local development through UAT. | Services, data-source provisioning, and dashboards are pending. |
+| Performance, load, and stress testing | [Grafana k6 OSS](ADR-006-k6-Performance-Testing) exercises representative backend workloads. | Scripts, baselines, and automation are pending. |
