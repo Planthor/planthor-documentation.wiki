@@ -25,6 +25,7 @@
 - [ADR 004 — OpenTelemetry and Prometheus](ADR-004-OpenTelemetry-Prometheus)
 - [ADR 005 — Grafana OSS](ADR-005-Grafana-OSS)
 - [ADR 006 — k6 performance testing](ADR-006-k6-Performance-Testing)
+- [ADR 007 — Keycloak member username](ADR-007-Keycloak-Member-Username)
 
 ## Project
 

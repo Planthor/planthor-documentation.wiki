@@ -1,6 +1,6 @@
 # ADR 002 — Identity provider decoupling
 
-> **Status:** Active  
+> **Status:** Superseded by [ADR 007](ADR-007-Keycloak-Member-Username)\
 > **Owner:** Planthor architecture  
 > **Decision date:** 2026-08-17  
 > **Last verified:** 2026-09-01  
